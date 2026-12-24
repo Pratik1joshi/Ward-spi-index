@@ -1,7 +1,6 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import shp from 'shpjs';
 import * as L from 'leaflet';
 import { CircleMarker, GeoJSON, MapContainer, Marker, Popup, TileLayer, useMap } from 'react-leaflet';
 import type { Feature, FeatureCollection, Geometry } from 'geojson';
@@ -9,6 +8,7 @@ import { Card } from '@/components/ui/card';
 import { MunicipalitySelector, PillarSelector, WardFilterSelector, GesiCategorySelector, HouseholdSexSelector } from '@/components/Selectors';
 import { getGesiCategoryColor, buildGesiConicGradient, getPillarColor } from '@/lib/colors';
 import { isHigherBetter } from '@/lib/data';
+import wardShapes from '@/lib/ward-shapes.json';
 import { getSummaryValue, HouseholdSex, HouseholdSummary, uniqueCollapsedLabels } from '@/lib/households';
 import { Household, Municipality, Pillar, Ward } from '@/lib/types';
 
@@ -55,46 +55,8 @@ function normalizeText(value: string | undefined) {
     .trim();
 }
 
-function toFeatureCollection(data: unknown): FeatureCollection<Geometry, ShapefileProperties> {
-  if (
-    data &&
-    typeof data === 'object' &&
-    'type' in data &&
-    (data as { type?: string }).type === 'FeatureCollection'
-  ) {
-    return data as FeatureCollection<Geometry, ShapefileProperties>;
-  }
-
-  if (Array.isArray(data)) {
-    const features = data.flatMap((item) => {
-      if (
-        item &&
-        typeof item === 'object' &&
-        'type' in item &&
-        (item as { type?: string }).type === 'FeatureCollection' &&
-        'features' in item
-      ) {
-        return (item as FeatureCollection<Geometry, ShapefileProperties>).features;
-      }
-
-      if (item && typeof item === 'object' && 'type' in item && (item as { type?: string }).type === 'Feature') {
-        return [item as Feature<Geometry, ShapefileProperties>];
-      }
-
-      return [];
-    });
-
-    return {
-      type: 'FeatureCollection',
-      features,
-    };
-  }
-
-  return {
-    type: 'FeatureCollection',
-    features: [],
-  };
-}
+// Pre-cut from the all-Nepal shapefile by scripts/build-ward-geojson.mjs.
+const geoJsonData = wardShapes as unknown as FeatureCollection<Geometry, ShapefileProperties>;
 
 function MapBounds({ data }: { data: FeatureCollection<Geometry, ShapefileProperties> | null }) {
   const map = useMap();
@@ -331,9 +293,6 @@ export function WardMapClient({
   wardSummaries,
 }: WardMapClientProps) {
   const [selectedWardLocalId, setSelectedWardLocalId] = useState<string | null>(null);
-  const [geoJsonData, setGeoJsonData] = useState<FeatureCollection<Geometry, ShapefileProperties> | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
   const [selectedGesiCategoriesLocal, setSelectedGesiCategoriesLocal] = useState<string[]>([]);
   const [selectedReligionsLocal, setSelectedReligionsLocal] = useState<string[]>([]);
   const [selectedSexLocal, setSelectedSexLocal] = useState<HouseholdSex>('all');
@@ -407,46 +366,6 @@ export function WardMapClient({
     setSelectedWardLocalId(selectedWardId ?? null);
   }, [selectedWardId]);
 
-  useEffect(() => {
-    let cancelled = false;
-
-    async function loadShapefile() {
-      try {
-        setLoading(true);
-        setError(null);
-
-        const response = await fetch('/shp/ward_shp.zip');
-        if (!response.ok) {
-          throw new Error(`Failed to load shapefile zip: ${response.status}`);
-        }
-
-        const parsed = await shp(await response.arrayBuffer());
-        const fc = toFeatureCollection(parsed);
-
-        if (!cancelled) {
-          setGeoJsonData(fc);
-        }
-      } catch (loadError) {
-        const errorMsg = loadError instanceof Error ? loadError.message : 'Unable to load shapefile.';
-        console.error('[ShapeFile] Load error:', errorMsg);
-        if (!cancelled) {
-          setError(errorMsg);
-          setGeoJsonData(null);
-        }
-      } finally {
-        if (!cancelled) {
-          setLoading(false);
-        }
-      }
-    }
-
-    loadShapefile();
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
   const displayedMunicipalities = useMemo(
     () => municipality.id === 'all' ? (municipalities ?? []) : [municipality],
     [municipalities, municipality]
@@ -462,10 +381,6 @@ export function WardMapClient({
   }, [displayedMunicipalities]);
 
   const municipalityFeatures = useMemo(() => {
-    if (!geoJsonData) {
-      return [];
-    }
-
     return geoJsonData.features.filter((feature) => {
       const properties = feature.properties || {};
       return displayedMunicipalities.some((item) =>
@@ -473,7 +388,7 @@ export function WardMapClient({
         normalizeText(properties.PALIKA) === normalizeText(item.mapPalika || item.name)
       );
     });
-  }, [displayedMunicipalities, geoJsonData]);
+  }, [displayedMunicipalities]);
 
   const wardFeatureCollection = useMemo<FeatureCollection<Geometry, ShapefileProperties>>(
     () => ({
@@ -566,8 +481,8 @@ export function WardMapClient({
         <div className="relative z-10 h-[min(62vh,420px)] min-h-[280px] w-full sm:h-[54vh] sm:min-h-[320px] md:h-[520px]">
           <MapContainer
             className="h-full w-full"
-            center={loading || error || municipalityFeatures.length === 0 ? [27.5, 87.5] : [26.8, 86.0]}
-            zoom={loading || error || municipalityFeatures.length === 0 ? 7 : 8}
+            center={municipalityFeatures.length === 0 ? [27.5, 87.5] : [26.8, 86.0]}
+            zoom={municipalityFeatures.length === 0 ? 7 : 8}
             scrollWheelZoom
             preferCanvas
           >
@@ -575,7 +490,7 @@ export function WardMapClient({
               attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
               url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
             />
-            {!loading && (error || municipalityFeatures.length === 0) ? (
+            {municipalityFeatures.length === 0 ? (
               <FallbackWardMarkers
                 municipality={municipality}
                 pillar={pillar}
@@ -584,7 +499,7 @@ export function WardMapClient({
                 colorRange={colorRange}
               />
             ) : null}
-            {!loading && !error && municipalityFeatures.length > 0 ? (
+            {municipalityFeatures.length > 0 ? (
               <>
                 <MapBounds data={wardFeatureCollection} />
                 <WardGeoJSONLayer
@@ -638,11 +553,6 @@ export function WardMapClient({
               </>
             ) : null}
           </MapContainer>
-          {loading ? (
-            <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-slate-950/40 text-sm text-slate-200">
-              Loading shapefile geometry...
-            </div>
-          ) : null}
           <div className="pointer-events-none absolute bottom-2 left-2 z-[1000] flex max-h-[42%] max-w-[min(200px,calc(100%-1rem))] flex-col gap-1.5 sm:bottom-3 sm:left-3 sm:max-h-[45%] sm:max-w-[min(240px,calc(100%-1.5rem))] sm:gap-2">
             {pillar !== 'none' ? (
               <div className="rounded-md border border-black/5 bg-white/95 px-2 py-1.5 shadow-md backdrop-blur-sm sm:px-3 sm:py-2">

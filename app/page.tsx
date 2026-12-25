@@ -14,6 +14,7 @@ import { MapSection } from '@/components/MapSection';
 import { ExclusionRadarChart, VulnerabilityRadarChart, PovertyContributionChart } from '@/components/PillarBreakdownCharts';
 import { groupByWard, HouseholdSex, HouseholdSummary, filterHouseholds, summarizeHouseholds } from '@/lib/households';
 import { LanguageToggle } from '@/components/LanguageToggle';
+import { SummaryReport } from '@/components/SummaryReport';
 import { useT } from '@/lib/i18n';
 
 const projectTitle = 'Shared Prosperity Mapping in six municipalities in Koshi River Basin, Nepal';
@@ -164,7 +165,10 @@ export default function Dashboard() {
               {t(projectTitle)}
             </p>
           </div>
-          <LanguageToggle pageTitle={projectTitle} />
+          <div className="flex shrink-0 flex-col-reverse items-end gap-2 sm:flex-row sm:items-center">
+            {ward ? null : <SummaryReport municipalityId={municipality.id} pageTitle={projectTitle} />}
+            <LanguageToggle pageTitle={projectTitle} />
+          </div>
           {/* <div className="inline-flex w-fit max-w-full items-center rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-600 shadow-sm sm:px-4 sm:py-2 sm:text-sm">
             <MapPinned className="mr-2 h-4 w-4 shrink-0 text-[#d66a4b]" />
             <span className="truncate">
@@ -293,7 +297,10 @@ export default function Dashboard() {
               <ExclusionRadarChart components={summary.exclusionComponents} />
             </div>
             <div className="min-w-0">
-              <VulnerabilityRadarChart components={summary.vulnerabilityComponents} />
+              <VulnerabilityRadarChart
+                components={summary.vulnerabilityComponents}
+                areaId={useAggregateMetrics ? ward?.id ?? municipality.id : undefined}
+              />
             </div>
           </section>
         ) : null}

@@ -1,0 +1,1275 @@
+{
+ "kepilasagadhi": {
+  "areaKm2": 191.55,
+  "population": 13231,
+  "average": {
+   "households": 354,
+   "exclusion": 45.5,
+   "poverty": 15.3,
+   "vulnerability": 48.2,
+   "spi": 63.7
+  },
+  "groups": [
+   {
+    "name": "Dalit",
+    "households": 40,
+    "exclusion": 49.7,
+    "poverty": 25.4,
+    "vulnerability": 50.9,
+    "spi": 58.0
+   },
+   {
+    "name": "Household with PWD",
+    "households": 51,
+    "exclusion": 48.6,
+    "poverty": 21.1,
+    "vulnerability": 49.7,
+    "spi": 60.2
+   },
+   {
+    "name": "Single woman",
+    "households": 53,
+    "exclusion": 48.2,
+    "poverty": 17.6,
+    "vulnerability": 50.6,
+    "spi": 61.2
+   },
+   {
+    "name": "Female-headed",
+    "households": 138,
+    "exclusion": 47.0,
+    "poverty": 18.6,
+    "vulnerability": 50.3,
+    "spi": 61.4
+   },
+   {
+    "name": "Janajati",
+    "households": 282,
+    "exclusion": 45.3,
+    "poverty": 13.7,
+    "vulnerability": 47.8,
+    "spi": 64.4
+   },
+   {
+    "name": "Chhetri",
+    "households": 25,
+    "exclusion": 42.5,
+    "poverty": 16.0,
+    "vulnerability": 47.1,
+    "spi": 64.8
+   },
+   {
+    "name": "Male-headed",
+    "households": 216,
+    "exclusion": 44.6,
+    "poverty": 13.2,
+    "vulnerability": 46.8,
+    "spi": 65.2
+   }
+  ],
+  "barriers": [
+   {
+    "name": "Lack of transport",
+    "households": 319
+   },
+   {
+    "name": "High travel cost",
+    "households": 318
+   },
+   {
+    "name": "Seasonal road blockage",
+    "households": 291
+   },
+   {
+    "name": "Lack of transport (health access)",
+    "households": 281
+   },
+   {
+    "name": "Lack of transport (education access)",
+    "households": 262
+   }
+  ],
+  "hazards": [
+   {
+    "name": "Storm and heavy rain",
+    "households": 236
+   },
+   {
+    "name": "Landslide",
+    "households": 156
+   },
+   {
+    "name": "Flood and river erosion",
+    "households": 115
+   },
+   {
+    "name": "Drought and water scarcity",
+    "households": 66
+   },
+   {
+    "name": "Forest fire",
+    "households": 33
+   },
+   {
+    "name": "Heatwave and coldwave",
+    "households": 23
+   }
+  ],
+  "exclusion": {
+   "socioEconomic": 3.5,
+   "institutional": 2.8,
+   "political": 2.76,
+   "cultural": 1.7,
+   "spatial": 3.54
+  },
+  "vulnerability": {
+   "environmental": 1.98,
+   "social": 3.07,
+   "climate": 3.69
+  },
+  "poverty": [
+   {
+    "name": "Years of Schooling",
+    "value": 42.2
+   },
+   {
+    "name": "Cooking Fuel",
+    "value": 14.6
+   },
+   {
+    "name": "Housing",
+    "value": 14.6
+   },
+   {
+    "name": "Assets",
+    "value": 8.6
+   },
+   {
+    "name": "Drinking Water",
+    "value": 6.2
+   },
+   {
+    "name": "Nutrition",
+    "value": 3.1
+   },
+   {
+    "name": "Child Mortality",
+    "value": 3.1
+   },
+   {
+    "name": "Sanitation",
+    "value": 3.1
+   },
+   {
+    "name": "School Attendance",
+    "value": 2.5
+   },
+   {
+    "name": "Electricity",
+    "value": 2.2
+   }
+  ]
+ },
+ "halesituwachung": {
+  "areaKm2": 280.17,
+  "population": 27078,
+  "average": {
+   "households": 537,
+   "exclusion": 13.8,
+   "poverty": 10.6,
+   "vulnerability": 42.8,
+   "spi": 77.6
+  },
+  "groups": [
+   {
+    "name": "Single woman",
+    "households": 22,
+    "exclusion": 18.4,
+    "poverty": 16.2,
+    "vulnerability": 45.9,
+    "spi": 73.2
+   },
+   {
+    "name": "Dalit",
+    "households": 46,
+    "exclusion": 13.9,
+    "poverty": 17.4,
+    "vulnerability": 45.8,
+    "spi": 74.3
+   },
+   {
+    "name": "Female-headed",
+    "households": 112,
+    "exclusion": 13.7,
+    "poverty": 12.5,
+    "vulnerability": 43.4,
+    "spi": 76.8
+   },
+   {
+    "name": "Janajati",
+    "households": 351,
+    "exclusion": 13.9,
+    "poverty": 10.3,
+    "vulnerability": 43.3,
+    "spi": 77.5
+   },
+   {
+    "name": "Male-headed",
+    "households": 425,
+    "exclusion": 13.8,
+    "poverty": 10.1,
+    "vulnerability": 42.7,
+    "spi": 77.8
+   },
+   {
+    "name": "Chhetri",
+    "households": 125,
+    "exclusion": 13.8,
+    "poverty": 9.3,
+    "vulnerability": 40.4,
+    "spi": 78.8
+   }
+  ],
+  "barriers": [
+   {
+    "name": "Access to banks",
+    "households": 371
+   },
+   {
+    "name": "Access to markets",
+    "households": 344
+   },
+   {
+    "name": "Seasonal road blockage",
+    "households": 339
+   },
+   {
+    "name": "Poor roads",
+    "households": 329
+   },
+   {
+    "name": "Lack of transport",
+    "households": 304
+   }
+  ],
+  "hazards": [
+   {
+    "name": "Drought and water scarcity",
+    "households": 489
+   },
+   {
+    "name": "Storm and heavy rain",
+    "households": 446
+   },
+   {
+    "name": "Forest fire",
+    "households": 215
+   },
+   {
+    "name": "Landslide",
+    "households": 117
+   },
+   {
+    "name": "Flood and river erosion",
+    "households": 46
+   },
+   {
+    "name": "Heatwave and coldwave",
+    "households": 1
+   }
+  ],
+  "exclusion": {
+   "socioEconomic": 2.1,
+   "institutional": 1.14,
+   "political": 1.31,
+   "cultural": 1.05,
+   "spatial": 2.16
+  },
+  "vulnerability": {
+   "environmental": 2.3,
+   "social": 2.73,
+   "climate": 3.11
+  },
+  "poverty": [
+   {
+    "name": "Years of Schooling",
+    "value": 45.5
+   },
+   {
+    "name": "Cooking Fuel",
+    "value": 15.3
+   },
+   {
+    "name": "Housing",
+    "value": 15.2
+   },
+   {
+    "name": "Sanitation",
+    "value": 12.4
+   },
+   {
+    "name": "Drinking Water",
+    "value": 5.3
+   },
+   {
+    "name": "Assets",
+    "value": 3.0
+   },
+   {
+    "name": "Nutrition",
+    "value": 1.2
+   },
+   {
+    "name": "Child Mortality",
+    "value": 1.2
+   },
+   {
+    "name": "Electricity",
+    "value": 0.8
+   },
+   {
+    "name": "School Attendance",
+    "value": 0.3
+   }
+  ]
+ },
+ "belaka": {
+  "areaKm2": 344.73,
+  "population": 51043,
+  "average": {
+   "households": 826,
+   "exclusion": 40.0,
+   "poverty": 16.7,
+   "vulnerability": 46.2,
+   "spi": 65.7
+  },
+  "groups": [
+   {
+    "name": "Madhesi",
+    "households": 30,
+    "exclusion": 43.2,
+    "poverty": 20.7,
+    "vulnerability": 48.3,
+    "spi": 62.6
+   },
+   {
+    "name": "Janajati",
+    "households": 400,
+    "exclusion": 41.9,
+    "poverty": 20.4,
+    "vulnerability": 48.8,
+    "spi": 63.0
+   },
+   {
+    "name": "Tharu",
+    "households": 33,
+    "exclusion": 33.1,
+    "poverty": 33.2,
+    "vulnerability": 41.3,
+    "spi": 64.1
+   },
+   {
+    "name": "Female-headed",
+    "households": 355,
+    "exclusion": 42.9,
+    "poverty": 17.7,
+    "vulnerability": 46.5,
+    "spi": 64.3
+   },
+   {
+    "name": "Dalit",
+    "households": 103,
+    "exclusion": 41.7,
+    "poverty": 16.0,
+    "vulnerability": 47.0,
+    "spi": 65.1
+   },
+   {
+    "name": "Male-headed",
+    "households": 471,
+    "exclusion": 37.9,
+    "poverty": 16.0,
+    "vulnerability": 46.0,
+    "spi": 66.7
+   },
+   {
+    "name": "Chhetri",
+    "households": 211,
+    "exclusion": 38.7,
+    "poverty": 12.3,
+    "vulnerability": 42.5,
+    "spi": 68.8
+   },
+   {
+    "name": "Single woman",
+    "households": 55,
+    "exclusion": 29.4,
+    "poverty": 10.8,
+    "vulnerability": 45.8,
+    "spi": 71.3
+   },
+   {
+    "name": "Brahmin",
+    "households": 58,
+    "exclusion": 29.0,
+    "poverty": 5.7,
+    "vulnerability": 38.8,
+    "spi": 75.5
+   }
+  ],
+  "barriers": [
+   {
+    "name": "Access to agricultural inputs",
+    "households": 678
+   },
+   {
+    "name": "Poor roads",
+    "households": 585
+   },
+   {
+    "name": "Market access (financial services)",
+    "households": 568
+   },
+   {
+    "name": "Access to government offices",
+    "households": 565
+   },
+   {
+    "name": "Access to health posts",
+    "households": 565
+   }
+  ],
+  "hazards": [
+   {
+    "name": "Drought and water scarcity",
+    "households": 582
+   },
+   {
+    "name": "Storm and heavy rain",
+    "households": 557
+   },
+   {
+    "name": "Flood and river erosion",
+    "households": 340
+   },
+   {
+    "name": "Landslide",
+    "households": 132
+   },
+   {
+    "name": "Forest fire",
+    "households": 66
+   },
+   {
+    "name": "Heatwave and coldwave",
+    "households": 19
+   }
+  ],
+  "exclusion": {
+   "socioEconomic": 2.83,
+   "institutional": 2.72,
+   "political": 2.94,
+   "cultural": 1.96,
+   "spatial": 2.66
+  },
+  "vulnerability": {
+   "environmental": 2.42,
+   "social": 2.7,
+   "climate": 3.47
+  },
+  "poverty": [
+   {
+    "name": "Years of Schooling",
+    "value": 35.3
+   },
+   {
+    "name": "School Attendance",
+    "value": 20.7
+   },
+   {
+    "name": "Drinking Water",
+    "value": 9.9
+   },
+   {
+    "name": "Sanitation",
+    "value": 9.4
+   },
+   {
+    "name": "Housing",
+    "value": 9.3
+   },
+   {
+    "name": "Cooking Fuel",
+    "value": 8.5
+   },
+   {
+    "name": "Child Mortality",
+    "value": 2.8
+   },
+   {
+    "name": "Assets",
+    "value": 2.1
+   },
+   {
+    "name": "Electricity",
+    "value": 1.4
+   },
+   {
+    "name": "Nutrition",
+    "value": 0.7
+   }
+  ]
+ },
+ "hanumannagarkankalani": {
+  "areaKm2": 118.19,
+  "population": 52796,
+  "average": {
+   "households": 725,
+   "exclusion": 31.3,
+   "poverty": 23.8,
+   "vulnerability": 53.8,
+   "spi": 63.7
+  },
+  "groups": [
+   {
+    "name": "Landless",
+    "households": 119,
+    "exclusion": 44.4,
+    "poverty": 29.8,
+    "vulnerability": 65.7,
+    "spi": 53.4
+   },
+   {
+    "name": "Dalit",
+    "households": 190,
+    "exclusion": 35.9,
+    "poverty": 30.7,
+    "vulnerability": 61.7,
+    "spi": 57.2
+   },
+   {
+    "name": "Female-headed",
+    "households": 258,
+    "exclusion": 31.7,
+    "poverty": 27.5,
+    "vulnerability": 56.9,
+    "spi": 61.3
+   },
+   {
+    "name": "Single woman",
+    "households": 74,
+    "exclusion": 38.5,
+    "poverty": 18.8,
+    "vulnerability": 57.6,
+    "spi": 61.7
+   },
+   {
+    "name": "Madhesi",
+    "households": 588,
+    "exclusion": 31.7,
+    "poverty": 21.8,
+    "vulnerability": 53.3,
+    "spi": 64.4
+   },
+   {
+    "name": "Janajati",
+    "households": 217,
+    "exclusion": 22.2,
+    "poverty": 31.5,
+    "vulnerability": 51.6,
+    "spi": 64.9
+   },
+   {
+    "name": "Male-headed",
+    "households": 467,
+    "exclusion": 31.1,
+    "poverty": 21.8,
+    "vulnerability": 52.1,
+    "spi": 65.0
+   },
+   {
+    "name": "Muslim",
+    "households": 71,
+    "exclusion": 30.6,
+    "poverty": 17.5,
+    "vulnerability": 51.3,
+    "spi": 66.9
+   }
+  ],
+  "barriers": [
+   {
+    "name": "Participation in local committees",
+    "households": 499
+   },
+   {
+    "name": "Infrastructure gaps",
+    "households": 438
+   },
+   {
+    "name": "Reach of development programs",
+    "households": 410
+   },
+   {
+    "name": "Access to savings",
+    "households": 392
+   },
+   {
+    "name": "Poor roads",
+    "households": 391
+   }
+  ],
+  "hazards": [
+   {
+    "name": "Flood and river erosion",
+    "households": 612
+   },
+   {
+    "name": "Heatwave and coldwave",
+    "households": 562
+   },
+   {
+    "name": "Storm and heavy rain",
+    "households": 490
+   },
+   {
+    "name": "Drought and water scarcity",
+    "households": 418
+   },
+   {
+    "name": "Forest fire",
+    "households": 61
+   }
+  ],
+  "exclusion": {
+   "socioEconomic": 2.46,
+   "institutional": 2.26,
+   "political": 2.89,
+   "cultural": 1.89,
+   "spatial": 2.55
+  },
+  "vulnerability": {
+   "environmental": 3.25,
+   "social": 2.94,
+   "climate": 3.55
+  },
+  "poverty": [
+   {
+    "name": "Years of Schooling",
+    "value": 25.6
+   },
+   {
+    "name": "Nutrition",
+    "value": 18.6
+   },
+   {
+    "name": "Child Mortality",
+    "value": 15.6
+   },
+   {
+    "name": "Cooking Fuel",
+    "value": 11.5
+   },
+   {
+    "name": "School Attendance",
+    "value": 9.9
+   },
+   {
+    "name": "Housing",
+    "value": 9.4
+   },
+   {
+    "name": "Sanitation",
+    "value": 6.6
+   },
+   {
+    "name": "Assets",
+    "value": 1.6
+   },
+   {
+    "name": "Electricity",
+    "value": 0.8
+   },
+   {
+    "name": "Drinking Water",
+    "value": 0.3
+   }
+  ]
+ },
+ "gadhi": {
+  "areaKm2": 67.7,
+  "population": 38739,
+  "average": {
+   "households": 361,
+   "exclusion": 53.6,
+   "poverty": 17.3,
+   "vulnerability": 46.3,
+   "spi": 61.0
+  },
+  "groups": [
+   {
+    "name": "Landless",
+    "households": 69,
+    "exclusion": 59.6,
+    "poverty": 30.7,
+    "vulnerability": 55.0,
+    "spi": 51.6
+   },
+   {
+    "name": "Household with PWD",
+    "households": 22,
+    "exclusion": 58.3,
+    "poverty": 31.3,
+    "vulnerability": 47.6,
+    "spi": 54.3
+   },
+   {
+    "name": "Dalit",
+    "households": 131,
+    "exclusion": 56.4,
+    "poverty": 24.7,
+    "vulnerability": 51.7,
+    "spi": 55.7
+   },
+   {
+    "name": "Single woman",
+    "households": 55,
+    "exclusion": 53.2,
+    "poverty": 22.0,
+    "vulnerability": 48.4,
+    "spi": 58.8
+   },
+   {
+    "name": "Female-headed",
+    "households": 119,
+    "exclusion": 52.7,
+    "poverty": 17.8,
+    "vulnerability": 48.3,
+    "spi": 60.4
+   },
+   {
+    "name": "Madhesi",
+    "households": 127,
+    "exclusion": 55.9,
+    "poverty": 18.2,
+    "vulnerability": 44.6,
+    "spi": 60.5
+   },
+   {
+    "name": "Male-headed",
+    "households": 242,
+    "exclusion": 54.0,
+    "poverty": 17.0,
+    "vulnerability": 45.3,
+    "spi": 61.2
+   },
+   {
+    "name": "Highly marginalized Janajati",
+    "households": 23,
+    "exclusion": 54.2,
+    "poverty": 12.1,
+    "vulnerability": 47.4,
+    "spi": 62.1
+   },
+   {
+    "name": "Muslim",
+    "households": 24,
+    "exclusion": 51.4,
+    "poverty": 16.2,
+    "vulnerability": 45.7,
+    "spi": 62.2
+   },
+   {
+    "name": "Janajati",
+    "households": 48,
+    "exclusion": 50.7,
+    "poverty": 14.4,
+    "vulnerability": 44.5,
+    "spi": 63.5
+   },
+   {
+    "name": "Tharu",
+    "households": 61,
+    "exclusion": 47.6,
+    "poverty": 9.3,
+    "vulnerability": 41.9,
+    "spi": 67.1
+   }
+  ],
+  "barriers": [
+   {
+    "name": "Reach of development programs",
+    "households": 327
+   },
+   {
+    "name": "Participation in local committees",
+    "households": 311
+   },
+   {
+    "name": "Lack of information",
+    "households": 308
+   },
+   {
+    "name": "Access to government offices",
+    "households": 291
+   },
+   {
+    "name": "Distance to health facility",
+    "households": 286
+   }
+  ],
+  "hazards": [
+   {
+    "name": "Flood and river erosion",
+    "households": 149
+   },
+   {
+    "name": "Storm and heavy rain",
+    "households": 92
+   },
+   {
+    "name": "Heatwave and coldwave",
+    "households": 89
+   },
+   {
+    "name": "Drought and water scarcity",
+    "households": 7
+   }
+  ],
+  "exclusion": {
+   "socioEconomic": 3.29,
+   "institutional": 3.23,
+   "political": 3.54,
+   "cultural": 2.85,
+   "spatial": 2.84
+  },
+  "vulnerability": {
+   "environmental": 2.24,
+   "social": 3.08,
+   "climate": 3.23
+  },
+  "poverty": [
+   {
+    "name": "Years of Schooling",
+    "value": 39.8
+   },
+   {
+    "name": "School Attendance",
+    "value": 17.1
+   },
+   {
+    "name": "Housing",
+    "value": 12.6
+   },
+   {
+    "name": "Cooking Fuel",
+    "value": 11.1
+   },
+   {
+    "name": "Sanitation",
+    "value": 8.7
+   },
+   {
+    "name": "Nutrition",
+    "value": 4.3
+   },
+   {
+    "name": "Child Mortality",
+    "value": 2.9
+   },
+   {
+    "name": "Assets",
+    "value": 2.1
+   },
+   {
+    "name": "Electricity",
+    "value": 1.1
+   },
+   {
+    "name": "Drinking Water",
+    "value": 0.3
+   }
+  ]
+ },
+ "sunkoshi": {
+  "areaKm2": 154.68,
+  "population": 18375,
+  "average": {
+   "households": 348,
+   "exclusion": 28.1,
+   "poverty": 5.7,
+   "vulnerability": 44.7,
+   "spi": 73.8
+  },
+  "groups": [
+   {
+    "name": "Dalit",
+    "households": 68,
+    "exclusion": 32.0,
+    "poverty": 14.1,
+    "vulnerability": 53.3,
+    "spi": 66.9
+   },
+   {
+    "name": "Female-headed",
+    "households": 48,
+    "exclusion": 29.9,
+    "poverty": 6.2,
+    "vulnerability": 45.7,
+    "spi": 72.7
+   },
+   {
+    "name": "Male-headed",
+    "households": 300,
+    "exclusion": 27.8,
+    "poverty": 5.6,
+    "vulnerability": 44.6,
+    "spi": 74.0
+   },
+   {
+    "name": "Janajati",
+    "households": 152,
+    "exclusion": 29.6,
+    "poverty": 4.3,
+    "vulnerability": 43.0,
+    "spi": 74.4
+   },
+   {
+    "name": "Chhetri",
+    "households": 76,
+    "exclusion": 26.0,
+    "poverty": 2.9,
+    "vulnerability": 42.5,
+    "spi": 76.2
+   },
+   {
+    "name": "Brahmin",
+    "households": 38,
+    "exclusion": 21.8,
+    "poverty": 4.1,
+    "vulnerability": 40.0,
+    "spi": 78.0
+   }
+  ],
+  "barriers": [
+   {
+    "name": "Participation in user groups",
+    "households": 217
+   },
+   {
+    "name": "Reach of development programs",
+    "households": 199
+   },
+   {
+    "name": "Banking access",
+    "households": 194
+   },
+   {
+    "name": "Seasonal road blockage",
+    "households": 186
+   },
+   {
+    "name": "Poor roads",
+    "households": 185
+   }
+  ],
+  "hazards": [
+   {
+    "name": "Drought and water scarcity",
+    "households": 222
+   },
+   {
+    "name": "Landslide",
+    "households": 110
+   },
+   {
+    "name": "Forest fire",
+    "households": 64
+   },
+   {
+    "name": "Flood and river erosion",
+    "households": 41
+   },
+   {
+    "name": "Storm and heavy rain",
+    "households": 27
+   },
+   {
+    "name": "Heatwave and coldwave",
+    "households": 22
+   }
+  ],
+  "exclusion": {
+   "socioEconomic": 2.63,
+   "institutional": 1.7,
+   "political": 2.91,
+   "cultural": 1.33,
+   "spatial": 2.27
+  },
+  "vulnerability": {
+   "environmental": 2.52,
+   "social": 2.7,
+   "climate": 3.14
+  },
+  "poverty": [
+   {
+    "name": "Years of Schooling",
+    "value": 44.7
+   },
+   {
+    "name": "Housing",
+    "value": 14.6
+   },
+   {
+    "name": "Cooking Fuel",
+    "value": 12.1
+   },
+   {
+    "name": "Drinking Water",
+    "value": 8.7
+   },
+   {
+    "name": "School Attendance",
+    "value": 6.7
+   },
+   {
+    "name": "Assets",
+    "value": 5.3
+   },
+   {
+    "name": "Child Mortality",
+    "value": 3.4
+   },
+   {
+    "name": "Sanitation",
+    "value": 2.5
+   },
+   {
+    "name": "Nutrition",
+    "value": 1.7
+   },
+   {
+    "name": "Electricity",
+    "value": 0.3
+   }
+  ]
+ },
+ "all": {
+  "areaKm2": 1157.02,
+  "population": 201262,
+  "average": {
+   "households": 3151,
+   "exclusion": 34.4,
+   "poverty": 16.0,
+   "vulnerability": 47.4,
+   "spi": 67.4
+  },
+  "groups": [
+   {
+    "name": "Landless",
+    "households": 192,
+    "exclusion": 49.7,
+    "poverty": 30.2,
+    "vulnerability": 61.9,
+    "spi": 52.8
+   },
+   {
+    "name": "Household with PWD",
+    "households": 86,
+    "exclusion": 47.8,
+    "poverty": 23.6,
+    "vulnerability": 48.3,
+    "spi": 60.1
+   },
+   {
+    "name": "Dalit",
+    "households": 578,
+    "exclusion": 40.3,
+    "poverty": 23.4,
+    "vulnerability": 53.8,
+    "spi": 60.8
+   },
+   {
+    "name": "Madhesi",
+    "households": 745,
+    "exclusion": 36.3,
+    "poverty": 21.1,
+    "vulnerability": 51.6,
+    "spi": 63.7
+   },
+   {
+    "name": "Single woman",
+    "households": 273,
+    "exclusion": 40.1,
+    "poverty": 16.6,
+    "vulnerability": 50.2,
+    "spi": 64.4
+   },
+   {
+    "name": "Female-headed",
+    "households": 1030,
+    "exclusion": 38.0,
+    "poverty": 19.2,
+    "vulnerability": 49.4,
+    "spi": 64.5
+   },
+   {
+    "name": "Muslim",
+    "households": 99,
+    "exclusion": 35.8,
+    "poverty": 17.8,
+    "vulnerability": 49.7,
+    "spi": 65.6
+   },
+   {
+    "name": "Tharu",
+    "households": 96,
+    "exclusion": 42.4,
+    "poverty": 18.0,
+    "vulnerability": 42.3,
+    "spi": 65.8
+   },
+   {
+    "name": "Highly marginalized Janajati",
+    "households": 33,
+    "exclusion": 43.1,
+    "poverty": 10.6,
+    "vulnerability": 47.9,
+    "spi": 66.1
+   },
+   {
+    "name": "Janajati",
+    "households": 1450,
+    "exclusion": 31.8,
+    "poverty": 16.4,
+    "vulnerability": 47.0,
+    "spi": 68.3
+   },
+   {
+    "name": "Male-headed",
+    "households": 2121,
+    "exclusion": 32.7,
+    "poverty": 14.5,
+    "vulnerability": 46.5,
+    "spi": 68.8
+   },
+   {
+    "name": "Chhetri",
+    "households": 440,
+    "exclusion": 29.9,
+    "poverty": 10.3,
+    "vulnerability": 42.4,
+    "spi": 72.5
+   },
+   {
+    "name": "Brahmin",
+    "households": 132,
+    "exclusion": 25.2,
+    "poverty": 7.4,
+    "vulnerability": 40.5,
+    "spi": 75.7
+   }
+  ],
+  "barriers": [
+   {
+    "name": "Poor roads",
+    "households": 1952
+   },
+   {
+    "name": "Lack of transport",
+    "households": 1866
+   },
+   {
+    "name": "Access to government offices",
+    "households": 1844
+   },
+   {
+    "name": "Reach of development programs",
+    "households": 1749
+   },
+   {
+    "name": "Participation in local committees",
+    "households": 1702
+   }
+  ],
+  "hazards": [
+   {
+    "name": "Storm and heavy rain",
+    "households": 1848
+   },
+   {
+    "name": "Drought and water scarcity",
+    "households": 1784
+   },
+   {
+    "name": "Flood and river erosion",
+    "households": 1303
+   },
+   {
+    "name": "Heatwave and coldwave",
+    "households": 716
+   },
+   {
+    "name": "Landslide",
+    "households": 515
+   },
+   {
+    "name": "Forest fire",
+    "households": 439
+   }
+  ],
+  "exclusion": {
+   "socioEconomic": 2.66,
+   "institutional": 2.24,
+   "political": 2.68,
+   "cultural": 1.74,
+   "spatial": 2.57
+  },
+  "vulnerability": {
+   "environmental": 2.51,
+   "social": 2.81,
+   "climate": 3.37
+  },
+  "poverty": [
+   {
+    "name": "Years of Schooling",
+    "value": 34.8
+   },
+   {
+    "name": "School Attendance",
+    "value": 11.7
+   },
+   {
+    "name": "Cooking Fuel",
+    "value": 11.4
+   },
+   {
+    "name": "Housing",
+    "value": 11.2
+   },
+   {
+    "name": "Sanitation",
+    "value": 7.7
+   },
+   {
+    "name": "Nutrition",
+    "value": 7.6
+   },
+   {
+    "name": "Child Mortality",
+    "value": 7.1
+   },
+   {
+    "name": "Drinking Water",
+    "value": 4.4
+   },
+   {
+    "name": "Assets",
+    "value": 2.9
+   },
+   {
+    "name": "Electricity",
+    "value": 1.1
+   }
+  ]
+ }
+}

@@ -1,0 +1,132 @@
+{
+  "all": {
+    "summary": {
+      "en": "Halesi Tuwachung and Sunkoshi have the highest prosperity scores. Kepilasgadhi, Hanumannagar Kankalini and Gadhi have the lowest and sit close together, but for different reasons. Gadhi and Kepilasgadhi score low mainly because of exclusion. Hanumannagar Kankalini scores low because high poverty and high vulnerability come together. Vulnerability is high in every municipality, and weak ability to cope matters more than exposure to hazards. Poverty here is mostly about how many households are poor, not how deeply poor they are.",
+      "ne": "हलेसी तुवाचुङ र सुनकोशीको समृद्धि अङ्क सबैभन्दा उच्च छ। केपिलासगढी, हनुमाननगर कङ्कालिनी र गढीको अङ्क सबैभन्दा कम छ र एकअर्काको नजिक छ, तर कारण फरक छन्। गढी र केपिलासगढीको अङ्क मुख्यतः बहिष्करणका कारण कम छ। हनुमाननगर कङ्कालिनीमा भने उच्च गरिबी र उच्च सङ्कटासन्नता एकैसाथ देखिन्छ। सङ्कटासन्नता सबै पालिकामा उच्च छ, र यसमा प्रकोपको सम्मुखताभन्दा सामना गर्ने कमजोर क्षमताको भूमिका बढी छ। यहाँको गरिबी कति गहिरो छ भन्नेभन्दा कति धेरै घरपरिवार गरिब छन् भन्नेसँग बढी सम्बन्धित छ।"
+    },
+    "recommendations": {
+      "en": [
+        "Use the ten lowest-scoring wards as the first priority list when allocating budgets.",
+        "Match the response to the cause. Two wards with similar scores can need different support, depending on whether exclusion, poverty or vulnerability is behind the score.",
+        "Use income and multidimensional poverty together when choosing whom to support. Fewer than half of the multidimensionally poor households are in the lowest income group.",
+        "Verify wards with very small samples in the field before finalising allocations."
+      ],
+      "ne": [
+        "बजेट बाँडफाँट गर्दा सबैभन्दा कम अङ्क भएका दस वडालाई पहिलो प्राथमिकता सूचीका रूपमा प्रयोग गर्नुहोस्।",
+        "कारण अनुसार सहयोग मिलाउनुहोस्। उस्तै अङ्क भएका दुई वडालाई पनि बहिष्करण, गरिबी वा सङ्कटासन्नतामध्ये कारण कुन हो भन्ने आधारमा फरक सहयोग चाहिन सक्छ।",
+        "कसलाई सहयोग गर्ने भनी छान्दा आय र बहुआयामिक गरिबी दुवै हेर्नुहोस्। बहुआयामिक रूपमा गरिब घरपरिवारमध्ये आधाभन्दा कम मात्र सबैभन्दा कम आय भएको समूहमा पर्छन्।",
+        "धेरै थोरै घरपरिवार मात्र सर्वेक्षण गरिएका वडामा बजेट टुङ्ग्याउनुअघि स्थलगत रूपमा प्रमाणित गर्नुहोस्।"
+      ]
+    }
+  },
+  "kepilasagadhi": {
+    "summary": {
+      "en": "Kepilasgadhi is the second most excluded municipality after Gadhi. The main cause is physical access: lack of transport, travel cost, seasonal road blockage, and distance to health posts, markets and banks. Years of schooling is the largest driver of poverty, which points to a gap from earlier generations more than to today's schools. Dalit households, female-headed households and households with a person with disability are worse off on exclusion, poverty and vulnerability. Ward 7 has the lowest score and the highest poverty. Ward 1 has the highest exclusion and the most Dalit households.",
+      "ne": "गढीपछि सबैभन्दा बढी बहिष्करण भएको पालिका केपिलासगढी हो। यसको मुख्य कारण भौतिक पहुँच हो: यातायातको अभाव, यात्रा खर्च, मौसमी सडक अवरोध तथा स्वास्थ्य चौकी, बजार र बैंकसम्मको दूरी। गरिबीको सबैभन्दा ठूलो कारण विद्यालय पढेको वर्ष हो, जसले अहिलेका विद्यालयभन्दा अघिल्ला पुस्ताको शैक्षिक कमी बढी देखाउँछ। दलित घरपरिवार, महिला घरमूली भएका घरपरिवार र अपाङ्गता भएका व्यक्ति रहेका घरपरिवार बहिष्करण, गरिबी र सङ्कटासन्नता तीनै पक्षमा पछाडि छन्। वडा नं. ७ को अङ्क सबैभन्दा कम र गरिबी सबैभन्दा बढी छ। वडा नं. १ मा बहिष्करण सबैभन्दा बढी छ र दलित घरपरिवार पनि सबैभन्दा धेरै छन्।"
+    },
+    "recommendations": {
+      "en": [
+        "Put roads and transport first. This is likely to raise the score more directly than livelihood programmes alone.",
+        "Pair it with outreach to Dalit households, female-headed households and households with a person with disability.",
+        "Start with Ward 7 and Ward 1."
+      ],
+      "ne": [
+        "सडक र यातायातलाई पहिलो प्राथमिकता दिनुहोस्। जीविकोपार्जन कार्यक्रम मात्र सञ्चालन गर्नुभन्दा यसले अङ्क बढी सुधार्ने सम्भावना छ।",
+        "यससँगै दलित घरपरिवार, महिला घरमूली भएका घरपरिवार र अपाङ्गता भएका व्यक्ति रहेका घरपरिवारसम्म पुग्ने कार्यक्रम चलाउनुहोस्।",
+        "वडा नं. ७ र वडा नं. १ बाट सुरु गर्नुहोस्।"
+      ]
+    }
+  },
+  "halesituwachung": {
+    "summary": {
+      "en": "Halesi Tuwachung is the best-performing municipality of the six. It has the lowest exclusion, the lowest vulnerability and the second-lowest poverty. Social groups score close to each other on exclusion and vulnerability. Poverty is the exception: Dalit households are clearly poorer, mostly because of a schooling gap in earlier generations. Ward 3 is the one ward that falls behind, because its poverty is well above the rest of the municipality.",
+      "ne": "हलेसी तुवाचुङ छ वटा पालिकामध्ये सबैभन्दा राम्रो अवस्थामा छ। यहाँ बहिष्करण र सङ्कटासन्नता सबैभन्दा कम छ, र गरिबी दोस्रो सबैभन्दा कम छ। बहिष्करण र सङ्कटासन्नतामा सामाजिक समूहहरूको अङ्क एकअर्काको नजिक छ। गरिबीमा भने फरक छ: दलित घरपरिवार स्पष्ट रूपमा बढी गरिब छन्, जसको मुख्य कारण अघिल्ला पुस्ताको शैक्षिक कमी हो। वडा नं. ३ मात्र पछाडि परेको वडा हो, किनभने त्यहाँको गरिबी पालिकाका अन्य वडाभन्दा धेरै बढी छ।"
+    },
+    "recommendations": {
+      "en": [
+        "Maintain the current position through regular monitoring.",
+        "Follow up on the high poverty in Ward 3.",
+        "Address water scarcity, the municipality's main source of vulnerability."
+      ],
+      "ne": [
+        "नियमित अनुगमनमार्फत अहिलेको राम्रो अवस्था कायम राख्नुहोस्।",
+        "वडा नं. ३ को उच्च गरिबी घटाउन थप काम गर्नुहोस्।",
+        "पानीको अभाव समाधान गर्नुहोस्, जुन यस पालिकामा सङ्कटासन्नताको मुख्य स्रोत हो।"
+      ]
+    }
+  },
+  "sunkoshi": {
+    "summary": {
+      "en": "Sunkoshi is the second-best municipality of the six. It has the lowest poverty, and its wards score close to each other. Exclusion comes more from low participation in user groups and development programmes than from roads and transport. Dalit households are the most disadvantaged group on exclusion, poverty and vulnerability, and poverty is sharpest where a Dalit household is also headed by a woman. Ward 4 has the highest vulnerability.",
+      "ne": "सुनकोशी छ वटा पालिकामध्ये दोस्रो राम्रो अवस्थामा छ। यहाँ गरिबी सबैभन्दा कम छ र वडाहरूको अङ्क एकअर्काको नजिक छ। यहाँको बहिष्करण सडक र यातायातभन्दा उपभोक्ता समूह र विकास कार्यक्रममा कम सहभागिताका कारण बढी छ। दलित घरपरिवार बहिष्करण, गरिबी र सङ्कटासन्नता तीनै पक्षमा सबैभन्दा पछाडि छन्, र महिला घरमूली भएका दलित घरपरिवारमा गरिबी अझ बढी छ। वडा नं. ४ मा सङ्कटासन्नता सबैभन्दा बढी छ।"
+    },
+    "recommendations": {
+      "en": [
+        "Continue monitoring. The municipality as a whole is not a priority for new investment.",
+        "Direct targeted support to Dalit households.",
+        "Reduce vulnerability in Ward 4."
+      ],
+      "ne": [
+        "अनुगमन जारी राख्नुहोस्। समग्र पालिका नयाँ लगानीको प्राथमिकतामा पर्दैन।",
+        "दलित घरपरिवारलाई लक्षित सहयोग दिनुहोस्।",
+        "वडा नं. ४ को सङ्कटासन्नता घटाउनुहोस्।"
+      ]
+    }
+  },
+  "belaka": {
+    "summary": {
+      "en": "Belaka is in the middle of the ranking, and no single type of exclusion stands out. Ward 7 is the clear exception. It is the worst ward on exclusion, poverty and vulnerability, by a wide margin. No single social group is worst off on everything. Children missing school today add to poverty here, not only the schooling gap of earlier generations. Access to agricultural inputs is the barrier households mention most.",
+      "ne": "बेलका क्रमसूचीको बीचमा छ, र यहाँ बहिष्करणको कुनै एउटा प्रकार विशेष रूपमा बढी देखिँदैन। वडा नं. ७ भने स्पष्ट रूपमा फरक छ। बहिष्करण, गरिबी र सङ्कटासन्नता तीनै पक्षमा यो वडा अरूभन्दा धेरै पछाडि छ। कुनै एउटै सामाजिक समूह सबै पक्षमा पछाडि छैन। यहाँ अघिल्ला पुस्ताको शैक्षिक कमी मात्र होइन, अहिले विद्यालय नगइरहेका बालबालिकाले पनि गरिबी बढाएका छन्। घरपरिवारले सबैभन्दा बढी उल्लेख गरेको बाधा कृषि सामग्रीमा पहुँचको कमी हो।"
+    },
+    "recommendations": {
+      "en": [
+        "Target individual wards, starting with Ward 7, rather than running one municipality-wide programme.",
+        "Include measures that keep children in school."
+      ],
+      "ne": [
+        "पालिकाभरि एउटै कार्यक्रम चलाउनुभन्दा वडा नं. ७ बाट सुरु गरी वडा लक्षित कार्यक्रम चलाउनुहोस्।",
+        "बालबालिकालाई विद्यालयमा टिकाइराख्ने उपाय समावेश गर्नुहोस्।"
+      ]
+    }
+  },
+  "gadhi": {
+    "summary": {
+      "en": "Gadhi has the lowest prosperity score of the six municipalities and the highest exclusion. It is a Terai economy that depends on wage labour, with the largest shares of Dalit and landless households. Exclusion is high in every ward. It comes more from weak institutional reach and lack of information than from distance. Being landless is at least as strong a driver of poverty and vulnerability as caste. Landless households are concentrated in Wards 4, 5 and 6, the three lowest-scoring wards.",
+      "ne": "गढीको समृद्धि अङ्क छ वटा पालिकामध्ये सबैभन्दा कम र बहिष्करण सबैभन्दा बढी छ। यो ज्याला मजदुरीमा निर्भर तराईको अर्थतन्त्र हो, जहाँ दलित र भूमिहीन घरपरिवारको हिस्सा सबैभन्दा ठूलो छ। यहाँका सबै वडामा बहिष्करण उच्च छ। यसको कारण दूरीभन्दा संस्थाहरूको कमजोर पहुँच र जानकारीको अभाव बढी हो। भूमिहीनता गरिबी र सङ्कटासन्नताको कम्तीमा जातजत्तिकै बलियो कारण हो। भूमिहीन घरपरिवार वडा नं. ४, ५ र ६ मा केन्द्रित छन्, जुन सबैभन्दा कम अङ्क भएका तीन वडा हुन्।"
+    },
+    "recommendations": {
+      "en": [
+        "Improve the reach of development programmes and share information about schemes and training.",
+        "Increase participation in local committees, and act on the barriers women report in several wards.",
+        "Target support to landless and Dalit households, concentrating on Wards 4, 5 and 6.",
+        "Extend livelihood programmes from Wards 3 and 4 to all wards, as the municipality itself has proposed."
+      ],
+      "ne": [
+        "विकास कार्यक्रमको पहुँच बढाउनुहोस् र योजना तथा तालिमबारे जानकारी दिनुहोस्।",
+        "स्थानीय समितिमा सहभागिता बढाउनुहोस् र विभिन्न वडाका महिलाले भोगेका बाधा हटाउनुहोस्।",
+        "भूमिहीन र दलित घरपरिवारलाई लक्षित सहयोग दिनुहोस्, विशेष गरी वडा नं. ४, ५ र ६ मा।",
+        "पालिकाले नै प्रस्ताव गरे अनुसार वडा नं. ३ र ४ का जीविकोपार्जन कार्यक्रम सबै वडामा विस्तार गर्नुहोस्।"
+      ]
+    }
+  },
+  "hanumannagarkankalani": {
+    "summary": {
+      "en": "Hanumannagar Kankalini has the highest poverty and the highest vulnerability of the six municipalities. Exposure to climate hazards, above all flooding, is far higher than elsewhere, yet weak ability to cope is still the largest part of its vulnerability. Nutrition and child mortality add much more to poverty here than in the other municipalities. Landless and Dalit households are the worst off. Six of its fourteen wards are among the ten lowest-scoring wards in the study, and Ward 13 has the lowest score of all.",
+      "ne": "हनुमाननगर कङ्कालिनीमा छ वटा पालिकामध्ये गरिबी र सङ्कटासन्नता दुवै सबैभन्दा बढी छ। जलवायु प्रकोप, विशेष गरी बाढीको सम्मुखता अन्यत्रभन्दा धेरै बढी छ, तैपनि सामना गर्ने कमजोर क्षमता नै सङ्कटासन्नताको सबैभन्दा ठूलो हिस्सा हो। यहाँ पोषण र बाल मृत्युले अन्य पालिकामा भन्दा गरिबीमा धेरै बढी योगदान गर्छन्। भूमिहीन र दलित घरपरिवार सबैभन्दा पछाडि छन्। यसका चौध वडामध्ये छ वटा अध्ययनका सबैभन्दा कम अङ्क भएका दस वडामा पर्छन्, र वडा नं. १३ को अङ्क सबैभन्दा कम छ।"
+    },
+    "recommendations": {
+      "en": [
+        "Combine poverty services, especially nutrition and health, with disaster resilience.",
+        "Build flood protection and embankments, together with early warning, preparedness and financial buffers.",
+        "Give Ward 13 immediate attention, after checking its results in the field.",
+        "Help households obtain citizenship and other documents, which they need to receive relief."
+      ],
+      "ne": [
+        "गरिबी घटाउने सेवा, विशेष गरी पोषण र स्वास्थ्यलाई विपद् उत्थानशीलतासँग जोड्नुहोस्।",
+        "बाढी नियन्त्रण संरचना र तटबन्ध बनाउनुहोस्, र सँगै पूर्वसूचना, पूर्वतयारी तथा आर्थिक सुरक्षाको व्यवस्था गर्नुहोस्।",
+        "स्थलगत रूपमा नतिजा जाँचेपछि वडा नं. १३ मा तत्काल ध्यान दिनुहोस्।",
+        "राहत पाउन आवश्यक नागरिकता र अन्य कागजात बनाउन घरपरिवारलाई सहयोग गर्नुहोस्।"
+      ]
+    }
+  }
+}

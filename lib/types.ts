@@ -46,7 +46,6 @@ export interface Ward {
 export interface Household {
   municipalityId: string;
   wardId: string;
-  settlement: string;
   headSex: 'female' | 'male';
   religion: string;
   householdType: string;

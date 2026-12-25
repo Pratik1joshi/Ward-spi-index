@@ -151,3 +151,30 @@ html[lang='ne'] body {
 html[lang='ne'] body * {
   letter-spacing: 0 !important;
 }
+
+/* Printing with the summary report open prints only the report. */
+@page {
+  size: A4;
+  margin: 12mm;
+}
+@media print {
+  body:has(> .summary-report) > :not(.summary-report) {
+    display: none !important;
+  }
+  html:has(.summary-report),
+  body:has(> .summary-report) {
+    height: auto !important;
+    overflow: visible !important;
+  }
+  .summary-report {
+    position: static !important;
+    translate: none !important;
+    max-width: none !important;
+    border: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    animation: none !important;
+    print-color-adjust: exact;
+  }
+}

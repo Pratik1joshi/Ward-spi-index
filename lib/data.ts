@@ -1,8 +1,8 @@
 import sourceData from './dashboard-data.json';
 import { Household, Municipality, Pillar, Ward } from './types';
 
-// Generated from the two Excel source sheets with `scripts/build-dashboard-data.ps1`.
-// The source workbooks remain in /public; rerun the script whenever they are replaced.
+// Generated from the raw survey workbook with `scripts/build-dashboard-data.py`.
+// That workbook holds personal data: keep it out of this repository.
 const data = sourceData as { municipalities: Municipality[]; households: Household[] };
 export const municipalities = data.municipalities;
 export const households = data.households;

@@ -12,6 +12,7 @@ import {
 } from 'recharts';
 import { ExclusionComponents, PovertyComponents, VulnerabilityComponents } from '@/lib/types';
 import { useT } from '@/lib/i18n';
+import vulnerabilityIndicators from '@/lib/vulnerability-indicators.json';
 
 const cardClass = 'rounded-lg border border-slate-200 bg-white p-3 shadow-sm sm:p-4';
 const headerClass = 'mb-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500 sm:text-xs';
@@ -62,25 +63,69 @@ export function ExclusionRadarChart({ components }: { components: ExclusionCompo
   );
 }
 
-export function VulnerabilityRadarChart({ components }: { components: VulnerabilityComponents }) {
+type VulnerabilityBar = { key: keyof VulnerabilityComponents; dimension: string; value: number };
+
+/** What makes up one vulnerability bar. Item scores exist per area only, so without an area just the names show. */
+function VulnerabilityItems({ bar, areaId }: { bar: VulnerabilityBar; areaId?: string }) {
   const t = useT();
-  const data = [
-    { dimension: t('Exposure'), value: toPercentScore(components.environmental) },
-    { dimension: t('Sensitivity'), value: toPercentScore(components.social) },
-    { dimension: t('Adaptive Capacity'), value: toPercentScore(components.climate) },
+  const areas: Record<string, Record<keyof VulnerabilityComponents, number[]>> = vulnerabilityIndicators.areas;
+  const ratings = areaId ? areas[areaId]?.[bar.key] : undefined;
+  const items = vulnerabilityIndicators.labels[bar.key]
+    .map((name, index) => ({ name, value: ratings ? toPercentScore(ratings[index]) : undefined }))
+    .sort((a, b) => (b.value ?? 0) - (a.value ?? 0));
+
+  return (
+    <div className="w-60 rounded-lg border border-slate-200 bg-white p-3 text-xs text-slate-700 shadow-md">
+      <p className="flex justify-between gap-3 text-sm font-semibold text-slate-900">
+        <span>{bar.dimension}</span>
+        <span className="tabular-nums">{t(bar.value.toFixed(1))}</span>
+      </p>
+      <ul className="mt-2 space-y-1.5">
+        {items.map(({ name, value }) => (
+          <li key={name}>
+            <div className="flex justify-between gap-3">
+              <span>{t(name)}</span>
+              {value === undefined ? null : <span className="font-medium tabular-nums">{t(value.toFixed(1))}</span>}
+            </div>
+            {value === undefined ? null : (
+              <div className="mt-0.5 h-1 bg-slate-100"><div className="h-full bg-[#4caf50]" style={{ width: `${value}%` }} /></div>
+            )}
+          </li>
+        ))}
+      </ul>
+      <p className="mt-2 text-[11px] leading-snug text-slate-500">
+        {ratings
+          ? t('The bar is the average of these. Higher means more vulnerable.')
+          : t('Clear the household filters to see a score for each.')}
+      </p>
+    </div>
+  );
+}
+
+export function VulnerabilityRadarChart({ components, areaId }: { components: VulnerabilityComponents; areaId?: string }) {
+  const t = useT();
+  const data: VulnerabilityBar[] = [
+    { key: 'environmental', dimension: t('Exposure'), value: toPercentScore(components.environmental) },
+    { key: 'social', dimension: t('Sensitivity'), value: toPercentScore(components.social) },
+    { key: 'climate', dimension: t('Adaptive Capacity'), value: toPercentScore(components.climate) },
   ];
 
   return (
     <section className={cardClass}>
       <p className={headerClass}>{t('Vulnerability Index Components')}</p>
       <h3 className={titleClass}>{t('Sources of vulnerability')}</h3>
+      <p className="mt-0.5 text-xs text-slate-500">{t('Hover or tap a bar to see what contributes to it.')}</p>
       <ResponsiveContainer width="100%" height={300}>
-        <BarChart data={data} margin={{ top: 20, right: 8, left: 0, bottom: 8 }} barSize={48}>
+        <BarChart accessibilityLayer data={data} margin={{ top: 20, right: 8, left: 0, bottom: 8 }} barSize={48}>
           <XAxis dataKey="dimension" axisLine={false} tickLine={false} tick={{ fill: '#64748b', fontSize: 11 }} />
           <YAxis hide domain={[0, 100]} />
           <Tooltip
-            formatter={(value: number) => [t(value.toFixed(1)), t('Score')]}
-            contentStyle={{ borderRadius: 8, borderColor: '#e2e8f0', fontSize: 12 }}
+            cursor={{ fill: '#f1f5f9' }}
+            position={{ y: 0 }}
+            wrapperStyle={{ zIndex: 10 }}
+            content={({ active, payload }) =>
+              active && payload?.length ? <VulnerabilityItems bar={payload[0].payload} areaId={areaId} /> : null
+            }
           />
           <Bar dataKey="value" fill="#4caf50" radius={[6, 6, 0, 0]}>
             <LabelList dataKey="value" position="top" fill="#475569" fontSize={11} formatter={(v: number) => t(v)} />

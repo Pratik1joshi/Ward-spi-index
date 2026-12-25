@@ -4,6 +4,7 @@ import { Bar, BarChart, Cell, LabelList, ReferenceLine, ResponsiveContainer, Too
 import { Municipality, Pillar } from '@/lib/types';
 import { isHigherBetter, resolvePillar } from '@/lib/data';
 import { getSummaryValue, HouseholdSummary } from '@/lib/households';
+import { useT } from '@/lib/i18n';
 
 const labels: Record<Exclude<Pillar, 'none'>, string> = {
   overall: 'SPI',
@@ -42,6 +43,7 @@ function WrappedAxisTick({ x, y, payload }: any) {
 }
 
 function ActualScoreLabel({ x, y, width, height, value, payload }: any) {
+  const t = useT();
   const difference = payload?.difference ?? 0;
   // Recharts can report a negative bar with either a negative height or an
   // inverted y-coordinate. Normalising the rectangle keeps the score outside
@@ -51,7 +53,7 @@ function ActualScoreLabel({ x, y, width, height, value, payload }: any) {
   const labelY = difference >= 0 ? top - 5 : bottom + 12;
   return (
     <text x={x + width / 2} y={labelY} textAnchor="middle" fill="#475569" fontSize={10}>
-      {Number(value).toFixed(1)}
+      {t(Number(value).toFixed(1))}
     </text>
   );
 }
@@ -73,16 +75,17 @@ export function WardAverageChart({
   municipalitySummaries: Map<string, HouseholdSummary>;
   comparisonSummary: HouseholdSummary | null;
 }) {
+  const t = useT();
   const activePillar = resolvePillar(pillar);
   const isAllMunicipalities = municipality.id === 'all';
   const scores = isAllMunicipalities
     ? (municipalities ?? []).flatMap((item) => {
         const itemSummary = municipalitySummaries.get(item.id);
-        return itemSummary ? [{ id: item.id, name: item.name, value: getSummaryValue(itemSummary, activePillar) }] : [];
+        return itemSummary ? [{ id: item.id, name: t(item.name), value: getSummaryValue(itemSummary, activePillar) }] : [];
       })
     : municipality.wards.flatMap((ward) => {
         const wardSummary = wardSummaries.get(ward.id);
-        return wardSummary ? [{ id: ward.id, name: `Ward ${ward.wardNumber}`, value: getSummaryValue(wardSummary, activePillar) }] : [];
+        return wardSummary ? [{ id: ward.id, name: t('Ward {0}', ward.wardNumber), value: getSummaryValue(wardSummary, activePillar) }] : [];
       });
   // This is the household-weighted result for the current municipality/filter context,
   // not an unweighted mean of ward means.
@@ -104,12 +107,12 @@ export function WardAverageChart({
     <section className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm sm:p-5">
       <div className="mb-3 flex flex-col gap-1 sm:mb-4 sm:flex-row sm:items-end sm:justify-between sm:gap-3">
         <div className="min-w-0">
-          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">Average comparison</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">{t('Average comparison')}</p>
           <h3 className="mt-1 text-sm font-semibold text-slate-900 sm:text-base">
-            {labels[activePillar]} vs. {isAllMunicipalities ? 'overall municipality average' : 'municipality average'}
+            {t(isAllMunicipalities ? '{0} vs. overall municipality average' : '{0} vs. municipality average', t(labels[activePillar]))}
           </h3>
         </div>
-        <span className="text-xs text-slate-500">Avg: {average.toFixed(1)}</span>
+        <span className="text-xs text-slate-500">{t('Avg: {0}', average.toFixed(1))}</span>
       </div>
       <div className="w-full overflow-x-auto">
         <div className="min-w-[520px]">
@@ -120,7 +123,7 @@ export function WardAverageChart({
               <ReferenceLine y={0} stroke="#94a3b8" strokeDasharray="4 3" />
               <Tooltip
                 cursor={{ fill: '#f1f5f9' }}
-                formatter={(_, __, item: any) => [String(item.payload.value), labels[activePillar]]}
+                formatter={(_, __, item: any) => [t(item.payload.value), t(labels[activePillar])]}
                 labelFormatter={(name) => name}
               />
               <Bar dataKey="difference" radius={[4, 4, 4, 4]}>
@@ -137,9 +140,13 @@ export function WardAverageChart({
         </div>
       </div>
       <p className="mt-2 text-[11px] leading-relaxed text-slate-400">
-        {higherIsBetter
-          ? `Bars above the line beat the ${isAllMunicipalities ? 'overall municipality' : 'municipality'} average; below the line trail it.`
-          : 'For this index, bars below the line perform better than the average.'}
+        {t(
+          !higherIsBetter
+            ? 'For this index, bars below the line perform better than the average.'
+            : isAllMunicipalities
+              ? 'Bars above the line beat the overall municipality average; below the line trail it.'
+              : 'Bars above the line beat the municipality average; below the line trail it.'
+        )}
       </p>
     </section>
   );

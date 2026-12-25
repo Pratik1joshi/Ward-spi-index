@@ -13,6 +13,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Button } from '@/components/ui/button';
 import { getGesiCategoryColor } from '@/lib/colors';
 import { Users2, ChevronDown } from 'lucide-react';
+import { useT } from '@/lib/i18n';
 
 interface MunicipalitySelectorProps {
   municipalities: Municipality[];
@@ -30,20 +31,21 @@ export function MunicipalitySelector({
   selectedId,
   onSelect,
 }: MunicipalitySelectorProps) {
+  const t = useT();
   return (
     <div className="flex w-full min-w-0 flex-col gap-2">
       <label className="text-xs font-semibold uppercase tracking-wide text-slate-600">
-        Select Municipality
+        {t('Select Municipality')}
       </label>
       <Select value={selectedId} onValueChange={onSelect}>
         <SelectTrigger className="w-full border-slate-300 bg-white text-slate-900 data-[placeholder]:text-slate-500">
-          <SelectValue placeholder="Select municipality" />
+          <SelectValue placeholder={t('Select municipality')} />
         </SelectTrigger>
         <SelectContent className="bg-white">
-          <SelectItem value="all">All Municipalities</SelectItem>
+          <SelectItem value="all">{t('All Municipalities')}</SelectItem>
           {municipalities.map((municipality) => (
             <SelectItem key={municipality.id} value={municipality.id}>
-              {municipality.name} ({municipality.district})
+              {t(municipality.name)} ({t(municipality.district)})
             </SelectItem>
           ))}
         </SelectContent>
@@ -53,6 +55,7 @@ export function MunicipalitySelector({
 }
 
 export function PillarSelector({ selectedPillar, onSelect }: PillarSelectorProps) {
+  const t = useT();
   const pillars: { value: Pillar; label: string }[] = [
     { value: 'overall', label: 'Overall SPI' },
     { value: 'exclusion', label: 'Exclusion Index' },
@@ -64,16 +67,16 @@ export function PillarSelector({ selectedPillar, onSelect }: PillarSelectorProps
   return (
     <div className="flex w-full min-w-0 flex-col gap-2">
       <label className="text-xs font-semibold uppercase tracking-wide text-slate-600">
-        Pillar
+        {t('Pillar')}
       </label>
       <Select value={selectedPillar} onValueChange={(value) => onSelect(value as Pillar)}>
         <SelectTrigger className="w-full border-slate-300 bg-white text-slate-900 data-[placeholder]:text-slate-500">
-          <SelectValue placeholder="Select pillar" />
+          <SelectValue placeholder={t('Select pillar')} />
         </SelectTrigger>
         <SelectContent className="bg-white">
           {pillars.map((pillar) => (
             <SelectItem key={pillar.value} value={pillar.value}>
-              {pillar.label}
+              {t(pillar.label)}
             </SelectItem>
           ))}
         </SelectContent>
@@ -91,20 +94,21 @@ export function WardFilterSelector({
   selectedId?: string;
   onSelect: (id?: string) => void;
 }) {
+  const t = useT();
   return (
     <div className="flex w-full min-w-0 flex-col gap-2">
       <label className="text-xs font-semibold uppercase tracking-wide text-slate-600">
-        Filter by Ward
+        {t('Filter by Ward')}
       </label>
       <Select value={selectedId || 'all'} onValueChange={(value) => onSelect(value === 'all' ? undefined : value)}>
         <SelectTrigger className="w-full border-slate-300 bg-white text-slate-900 data-[placeholder]:text-slate-500">
-          <SelectValue placeholder="All wards" />
+          <SelectValue placeholder={t('All wards')} />
         </SelectTrigger>
         <SelectContent className="bg-white">
-          <SelectItem value="all">All Wards</SelectItem>
+          <SelectItem value="all">{t('All Wards')}</SelectItem>
           {wards.map((ward) => (
             <SelectItem key={ward.id} value={ward.id}>
-              {ward.name}
+              {t(ward.name)}
             </SelectItem>
           ))}
         </SelectContent>
@@ -124,13 +128,14 @@ export function GesiCategorySelector({
   onChange: (categories: string[]) => void;
   label?: string;
 }) {
+  const t = useT();
   const toggle = (name: string) => {
     onChange(selected.includes(name) ? selected.filter((item) => item !== name) : [...selected, name]);
   };
 
   return (
     <div className="flex w-full min-w-0 flex-col gap-2">
-      <label className="text-xs font-semibold uppercase tracking-wide text-slate-600">{label}</label>
+      <label className="text-xs font-semibold uppercase tracking-wide text-slate-600">{t(label)}</label>
       <Popover>
         <PopoverTrigger asChild>
           <Button
@@ -140,7 +145,7 @@ export function GesiCategorySelector({
           >
             <span className="flex items-center gap-2 truncate">
               <Users2 className="h-4 w-4 shrink-0 text-slate-500" />
-              {selected.length === 0 ? 'None selected' : `${selected.length} categor${selected.length === 1 ? 'y' : 'ies'}`}
+              {selected.length === 0 ? t('None selected') : t(selected.length === 1 ? '{0} category' : '{0} categories', selected.length)}
             </span>
             <ChevronDown className="h-4 w-4 shrink-0 text-slate-500" />
           </Button>
@@ -154,7 +159,7 @@ export function GesiCategorySelector({
               >
                 <Checkbox checked={selected.includes(name)} onCheckedChange={() => toggle(name)} />
                 <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: getGesiCategoryColor(name) }} />
-                <span className="truncate">{name}</span>
+                <span className="truncate">{t(name)}</span>
               </label>
             ))}
           </div>
@@ -164,7 +169,7 @@ export function GesiCategorySelector({
               onClick={() => onChange([])}
               className="mt-1 w-full rounded-md px-2 py-1.5 text-left text-xs font-medium text-slate-500 hover:bg-slate-50 hover:text-slate-700"
             >
-              Clear selection
+              {t('Clear selection')}
             </button>
           )}
         </PopoverContent>
@@ -180,17 +185,18 @@ export function HouseholdSexSelector({
   selected: 'all' | 'female' | 'male';
   onSelect: (value: 'all' | 'female' | 'male') => void;
 }) {
+  const t = useT();
   return (
     <div className="flex w-full min-w-0 flex-col gap-2">
-      <label className="text-xs font-semibold uppercase tracking-wide text-slate-600">Household head sex</label>
+      <label className="text-xs font-semibold uppercase tracking-wide text-slate-600">{t('Household head sex')}</label>
       <Select value={selected} onValueChange={(value) => onSelect(value as 'all' | 'female' | 'male')}>
         <SelectTrigger className="w-full border-slate-300 bg-white text-slate-900 data-[placeholder]:text-slate-500">
-          <SelectValue placeholder="All households" />
+          <SelectValue placeholder={t('All households')} />
         </SelectTrigger>
         <SelectContent className="bg-white">
-          <SelectItem value="all">All households</SelectItem>
-          <SelectItem value="female">Female-headed</SelectItem>
-          <SelectItem value="male">Male-headed</SelectItem>
+          <SelectItem value="all">{t('All households')}</SelectItem>
+          <SelectItem value="female">{t('Female-headed')}</SelectItem>
+          <SelectItem value="male">{t('Male-headed')}</SelectItem>
         </SelectContent>
       </Select>
     </div>

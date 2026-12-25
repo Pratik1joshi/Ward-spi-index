@@ -143,3 +143,11 @@
   font-size: 9px !important;
   line-height: 1.2;
 }
+
+/* Nepali: letter-spacing breaks the Devanagari headline, so reset it. */
+html[lang='ne'] body {
+  font-family: 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Nirmala UI', 'Mangal', sans-serif;
+}
+html[lang='ne'] body * {
+  letter-spacing: 0 !important;
+}

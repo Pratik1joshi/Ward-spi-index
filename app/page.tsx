@@ -13,6 +13,8 @@ import { WardRankingsTable } from '@/components/WardRankingsTable';
 import { MapSection } from '@/components/MapSection';
 import { ExclusionRadarChart, VulnerabilityRadarChart, PovertyContributionChart } from '@/components/PillarBreakdownCharts';
 import { groupByWard, HouseholdSex, HouseholdSummary, filterHouseholds, summarizeHouseholds } from '@/lib/households';
+import { LanguageToggle } from '@/components/LanguageToggle';
+import { useT } from '@/lib/i18n';
 
 const projectTitle = 'Shared Prosperity Mapping in six municipalities in Koshi River Basin, Nepal';
 const ALL_MUNICIPALITIES_ID = 'all';
@@ -59,6 +61,7 @@ function findMunicipalityIdForWard(wardId: string): string | undefined {
 }
 
 export default function Dashboard() {
+  const t = useT();
   const [selectedMunicipalityId, setSelectedMunicipalityId] = useState(ALL_MUNICIPALITIES_ID);
   const [selectedPillar, setSelectedPillar] = useState<Pillar>('overall');
   const [selectedWardId, setSelectedWardId] = useState<string | undefined>();
@@ -152,15 +155,16 @@ export default function Dashboard() {
   return (
     <main className="min-h-screen bg-[#f7f7f5] px-3 py-4 text-slate-900 sm:px-4 sm:py-5 md:px-8 md:py-7">
       <div className="mx-auto w-full max-w-[1600px]">
-        <header className="mb-4 flex flex-col gap-3 sm:mb-6 sm:gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <header className="mb-4 flex items-start justify-between gap-3 sm:mb-6 sm:gap-4">
           <div className="min-w-0">
             <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl md:text-4xl">
-              {municipality.name}
+              {t(municipality.name)}
             </h1>
             <p className="mt-2 max-w-3xl text-sm font-medium text-slate-600 sm:text-base">
-              {projectTitle}
+              {t(projectTitle)}
             </p>
           </div>
+          <LanguageToggle pageTitle={projectTitle} />
           {/* <div className="inline-flex w-fit max-w-full items-center rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-600 shadow-sm sm:px-4 sm:py-2 sm:text-sm">
             <MapPinned className="mr-2 h-4 w-4 shrink-0 text-[#d66a4b]" />
             <span className="truncate">
@@ -211,9 +215,9 @@ export default function Dashboard() {
           <aside className="min-w-0 space-y-4 sm:space-y-5 xl:col-span-5">
             {summary === null ? (
               <section className="flex h-56 flex-col items-center justify-center rounded-xl border border-slate-200 bg-white p-4 text-center shadow-sm sm:h-64 sm:p-5">
-                <p className="text-sm font-medium text-slate-600">No households match the selected filters.</p>
+                <p className="text-sm font-medium text-slate-600">{t('No households match the selected filters.')}</p>
                 <p className="mt-1 max-w-xs text-xs text-slate-400">
-                  This often happens when sex, household type, religion, and ward are combined too tightly.
+                  {t('This often happens when sex, household type, religion, and ward are combined too tightly.')}
                 </p>
                 <button
                   type="button"
@@ -225,7 +229,7 @@ export default function Dashboard() {
                   }}
                   className="mt-4 rounded-md bg-slate-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-slate-700"
                 >
-                  Clear all filters
+                  {t('Clear all filters')}
                 </button>
               </section>
             ) : (
@@ -238,15 +242,15 @@ export default function Dashboard() {
                 <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
                   <div className="mb-4 flex flex-col gap-2 sm:mb-5 sm:flex-row sm:items-end sm:justify-between sm:gap-3">
                     <div className="min-w-0">
-                      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#87604d]">Selected place</p>
-                      <h2 className="mt-1 truncate text-base font-semibold sm:text-lg">{contextLabel}</h2>
+                      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#87604d]">{t('Selected place')}</p>
+                      <h2 className="mt-1 truncate text-base font-semibold sm:text-lg">{t(contextLabel)}</h2>
                     </div>
                     <span className="w-fit shrink-0 rounded-full bg-slate-100 px-3 py-1 text-xs text-slate-600">
-                      {summary.totalHouseholds.toLocaleString()} households
+                      {t('{0} households', summary.totalHouseholds.toLocaleString())}
                     </span>
                   </div>
                   <div className="grid gap-3 sm:grid-cols-2">
-                    <SPIGaugeChart value={summary.spi} title="Shared Prosperity Index" />
+                    <SPIGaugeChart value={summary.spi} title={t('Shared Prosperity Index')} />
                     <HouseholdHeadPie femaleHeaded={summary.femaleHeaded} maleHeaded={summary.maleHeaded} />
                   </div>
                   <div className="mt-3 grid gap-3 sm:gap-4">
@@ -295,7 +299,7 @@ export default function Dashboard() {
         ) : null}
 
         <footer className="mt-4 flex flex-col gap-2 border-t border-slate-200 py-4 text-xs text-slate-500 sm:mt-6 sm:flex-row sm:justify-between sm:py-5">
-          <span>Prepared by Innovative Engineering Services Pvt. Ltd.</span>
+          <span>{t('Prepared by Innovative Engineering Services Pvt. Ltd.')}</span>
         </footer>
       </div>
     </main>

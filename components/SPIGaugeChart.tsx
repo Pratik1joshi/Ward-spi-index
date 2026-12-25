@@ -1,6 +1,7 @@
 'use client';
 
 import { Card } from '@/components/ui/card';
+import { useT } from '@/lib/i18n';
 
 interface SPIGaugeChartProps {
   value: number;
@@ -8,6 +9,7 @@ interface SPIGaugeChartProps {
 }
 
 export function SPIGaugeChart({ value, title = 'Shared Prosperity Index (SPI)' }: SPIGaugeChartProps) {
+  const t = useT();
   const gaugeColor = value < 45 ? '#8eafd0' : value < 60 ? '#638db9' : '#3f6f9e';
   const clamped = Math.min(100, Math.max(0, value));
   const endAngle = 180 - (clamped / 100) * 180;
@@ -31,7 +33,7 @@ export function SPIGaugeChart({ value, title = 'Shared Prosperity Index (SPI)' }
           ) : null}
         </svg>
         <div className="absolute inset-x-0 bottom-0 text-center">
-          <p className="text-3xl font-semibold tabular-nums text-gray-900">{value.toFixed(1)}</p>
+          <p className="text-3xl font-semibold tabular-nums text-gray-900">{t(value.toFixed(1))}</p>
         </div>
       </div>
     </Card>

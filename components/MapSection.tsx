@@ -4,16 +4,22 @@
 import dynamic from 'next/dynamic';
 import { Household, Municipality, Pillar } from '@/lib/types';
 import { HouseholdSex, HouseholdSummary } from '@/lib/households';
+import { useT } from '@/lib/i18n';
+
+function MapLoading() {
+  const t = useT();
+  return (
+    <div className="flex h-[540px] items-center justify-center rounded-2xl border border-white/10 bg-slate-950 text-sm text-slate-400">
+      {t('Loading map...')}
+    </div>
+  );
+}
 
 const WardMapClient = dynamic(
   () => import('@/components/WardMapClient').then((module) => module.WardMapClient),
   {
     ssr: false,
-    loading: () => (
-      <div className="flex h-[540px] items-center justify-center rounded-2xl border border-white/10 bg-slate-950 text-sm text-slate-400">
-        Loading map...
-      </div>
-    ),
+    loading: () => <MapLoading />,
   }
 );
 

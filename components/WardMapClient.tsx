@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import * as L from 'leaflet';
-import { CircleMarker, GeoJSON, MapContainer, Marker, Popup, TileLayer, useMap } from 'react-leaflet';
+import { CircleMarker, GeoJSON, MapContainer, Marker, Popup, TileLayer, ZoomControl, useMap } from 'react-leaflet';
 import type { Feature, FeatureCollection, Geometry } from 'geojson';
 import { Card } from '@/components/ui/card';
 import { MunicipalitySelector, PillarSelector, WardFilterSelector, GesiCategorySelector, HouseholdSexSelector } from '@/components/Selectors';
@@ -11,6 +11,7 @@ import { isHigherBetter } from '@/lib/data';
 import wardShapes from '@/lib/ward-shapes.json';
 import { getSummaryValue, HouseholdSex, HouseholdSummary, uniqueCollapsedLabels } from '@/lib/households';
 import { Household, Municipality, Pillar, Ward } from '@/lib/types';
+import { Translate, useT } from '@/lib/i18n';
 
 interface WardMapClientProps {
   municipality: Municipality;
@@ -75,17 +76,17 @@ function MapBounds({ data }: { data: FeatureCollection<Geometry, ShapefileProper
   return null;
 }
 
-function formatWardArea(area: string | number | undefined): string | null {
+function formatWardArea(t: Translate, area: string | number | undefined): string | null {
   const value = typeof area === 'number' ? area : Number(area);
   if (!Number.isFinite(value) || value <= 0) return null;
-  return `${value.toFixed(2)} km²`;
+  return t('{0} km²', value.toFixed(2));
 }
 
 function wardAreaFromProps(properties?: ShapefileProperties): string | number | undefined {
   return properties?.area ?? properties?.AREA;
 }
 
-function wardTooltipHtml({
+function wardTooltipHtml(t: Translate, {
   title,
   summary,
   area,
@@ -94,17 +95,17 @@ function wardTooltipHtml({
   summary?: HouseholdSummary;
   area?: string | number;
 }): string {
-  const areaLabel = formatWardArea(area);
+  const areaLabel = formatWardArea(t, area);
   if (!summary) {
-    return `${title}${areaLabel ? `<br />Area: ${areaLabel}` : ''}`;
+    return `${title}${areaLabel ? `<br />${t('Area')}: ${areaLabel}` : ''}`;
   }
   return (
     `${title}<br />` +
-    `SPI: ${summary.spi.toFixed(1)}<br />` +
-    `Exclusion: ${summary.exclusionPercent.toFixed(1)}<br />` +
-    `Poverty: ${summary.povertyPercent.toFixed(1)}<br />` +
-    `Vulnerability: ${summary.vulnerabilityPercent.toFixed(1)}` +
-    (areaLabel ? `<br />Area: ${areaLabel}` : '')
+    `${t('SPI')}: ${t(summary.spi.toFixed(1))}<br />` +
+    `${t('Exclusion')}: ${t(summary.exclusionPercent.toFixed(1))}<br />` +
+    `${t('Poverty')}: ${t(summary.povertyPercent.toFixed(1))}<br />` +
+    `${t('Vulnerability')}: ${t(summary.vulnerabilityPercent.toFixed(1))}` +
+    (areaLabel ? `<br />${t('Area')}: ${areaLabel}` : '')
   );
 }
 
@@ -129,6 +130,7 @@ function WardGeoJSONLayer({
   colorRange: { min: number; max: number };
   onWardClick: (wardId: string) => void;
 }) {
+  const t = useT();
   const layerRef = useRef<L.GeoJSON | null>(null);
   const uncoloured = pillar === 'none';
 
@@ -165,13 +167,13 @@ function WardGeoJSONLayer({
       const wardNumber = String(feature?.properties?.WARD || '');
       const ward = findWard(feature?.properties);
       const summary = ward ? wardSummaries.get(ward.id) : undefined;
-      const title = `${feature?.properties?.PALIKA || municipality.name} Ward ${wardNumber}`;
+      const title = `${t(feature?.properties?.PALIKA || municipality.name)} ${t('Ward {0}', wardNumber)}`;
       (leafletLayer as L.Layer).bindTooltip(
-        wardTooltipHtml({ title, summary, area: wardAreaFromProps(feature?.properties) }),
+        wardTooltipHtml(t, { title, summary, area: wardAreaFromProps(feature?.properties) }),
         { sticky: true }
       );
     });
-  }, [findWard, getStyle, municipality.name, wardSummaries]);
+  }, [findWard, getStyle, municipality.name, t, wardSummaries]);
 
   return (
     <GeoJSON
@@ -182,9 +184,9 @@ function WardGeoJSONLayer({
         const wardNumber = String(feature.properties?.WARD || '');
         const ward = findWard(feature.properties);
         const summary = ward ? wardSummaries.get(ward.id) : undefined;
-        const title = `${feature.properties?.PALIKA || municipality.name} Ward ${wardNumber}`;
+        const title = `${t(feature.properties?.PALIKA || municipality.name)} ${t('Ward {0}', wardNumber)}`;
 
-        layer.bindTooltip(wardTooltipHtml({ title, summary, area: wardAreaFromProps(feature.properties) }), { sticky: true });
+        layer.bindTooltip(wardTooltipHtml(t, { title, summary, area: wardAreaFromProps(feature.properties) }), { sticky: true });
 
         layer.on('click', () => {
           if (ward) onWardClick(ward.id);
@@ -207,6 +209,7 @@ function FallbackWardMarkers({
   wardSummaries: Map<string, HouseholdSummary>;
   colorRange: { min: number; max: number };
 }) {
+  const t = useT();
   // Approximate coordinates for each municipality
   const municipalityCoords: Record<string, [number, number]> = {
     kepilasgadhi: [27.408, 87.367],
@@ -254,13 +257,13 @@ function FallbackWardMarkers({
           >
             <Popup>
               <div className="text-xs">
-                <p className="font-bold">{ward.name}</p>
+                <p className="font-bold">{t(ward.name)}</p>
                 {summary ? (
                   <>
-                    <p>SPI: {summary.spi.toFixed(2)}</p>
-                    <p>Exclusion: {summary.exclusionPercent.toFixed(1)}</p>
-                    <p>Poverty: {summary.povertyPercent.toFixed(1)}</p>
-                    <p>Vulnerability: {summary.vulnerabilityPercent.toFixed(1)}</p>
+                    <p>{t('SPI')}: {t(summary.spi.toFixed(2))}</p>
+                    <p>{t('Exclusion')}: {t(summary.exclusionPercent.toFixed(1))}</p>
+                    <p>{t('Poverty')}: {t(summary.povertyPercent.toFixed(1))}</p>
+                    <p>{t('Vulnerability')}: {t(summary.vulnerabilityPercent.toFixed(1))}</p>
                   </>
                 ) : null}
               </div>
@@ -292,6 +295,7 @@ export function WardMapClient({
   municipalityHouseholds,
   wardSummaries,
 }: WardMapClientProps) {
+  const t = useT();
   const [selectedWardLocalId, setSelectedWardLocalId] = useState<string | null>(null);
   const [selectedGesiCategoriesLocal, setSelectedGesiCategoriesLocal] = useState<string[]>([]);
   const [selectedReligionsLocal, setSelectedReligionsLocal] = useState<string[]>([]);
@@ -484,10 +488,12 @@ export function WardMapClient({
             center={municipalityFeatures.length === 0 ? [27.5, 87.5] : [26.8, 86.0]}
             zoom={municipalityFeatures.length === 0 ? 7 : 8}
             scrollWheelZoom
+            zoomControl={false}
             preferCanvas
           >
+            <ZoomControl key={t('Zoom in')} zoomInTitle={t('Zoom in')} zoomOutTitle={t('Zoom out')} />
             <TileLayer
-              attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+              attribution={`&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> ${t('contributors')}`}
               url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
             />
             {municipalityFeatures.length === 0 ? (
@@ -522,7 +528,7 @@ export function WardMapClient({
                     iconSize: [size, size],
                     iconAnchor: [size / 2, size / 2],
                     html: `<div style="width:${size}px;height:${size}px;border-radius:9999px;background:${buildGesiConicGradient(segments)};border:2px solid white;box-shadow:0 1px 5px rgba(15,23,42,0.35);display:flex;align-items:center;justify-content:center;cursor:pointer;">` +
-                      `<div style="width:${Math.round(size * 0.44)}px;height:${Math.round(size * 0.44)}px;border-radius:9999px;background:white;display:flex;align-items:center;justify-content:center;font:600 ${Math.max(9, Math.round(size * 0.22))}px system-ui;color:#334155;">${householdCount}</div>` +
+                      `<div style="width:${Math.round(size * 0.44)}px;height:${Math.round(size * 0.44)}px;border-radius:9999px;background:white;display:flex;align-items:center;justify-content:center;font:600 ${Math.max(9, Math.round(size * 0.22))}px system-ui;color:#334155;">${t(householdCount)}</div>` +
                       `</div>`,
                   });
 
@@ -535,14 +541,14 @@ export function WardMapClient({
                     >
                       <Popup>
                         <div className="text-xs">
-                          <p className="mb-1 font-bold">{ward.name}</p>
+                          <p className="mb-1 font-bold">{t(ward.name)}</p>
                           {segments.map((segment: { name: string; value: number }) => (
                             <p key={segment.name} className="flex items-center gap-1.5">
                               <span
                                 className="inline-block h-2 w-2 rounded-full"
                                 style={{ backgroundColor: getGesiCategoryColor(segment.name) }}
                               />
-                              {segment.name}: {segment.value}%
+                              {t(segment.name)}: {t(`${segment.value}%`)}
                             </p>
                           ))}
                         </div>
@@ -557,21 +563,21 @@ export function WardMapClient({
             {pillar !== 'none' ? (
               <div className="rounded-md border border-black/5 bg-white/95 px-2 py-1.5 shadow-md backdrop-blur-sm sm:px-3 sm:py-2">
                 <div className="mb-1 flex items-center justify-between gap-2 text-[9px] font-medium uppercase tracking-wide text-slate-500 sm:mb-1.5 sm:text-[10px]">
-                  <span className="truncate">{pillar === 'overall' ? 'SPI' : `${pillar[0].toUpperCase()}${pillar.slice(1)}`} range</span>
-                  <span className="shrink-0">{isHigherBetter(pillar) ? 'Low→High' : 'Better→Worse'}</span>
+                  <span className="truncate">{t('{0} range', t(pillar === 'overall' ? 'SPI' : `${pillar[0].toUpperCase()}${pillar.slice(1)}`))}</span>
+                  <span className="shrink-0">{t(isHigherBetter(pillar) ? 'Low→High' : 'Better→Worse')}</span>
                 </div>
                 <div className="flex items-center gap-0.5">
                   {Array.from({ length: 6 }, (_, i) => {
-                    const t = i / 5;
-                    const value = colorRange.min + t * (colorRange.max - colorRange.min || 1);
+                    const ratio = i / 5;
+                    const value = colorRange.min + ratio * (colorRange.max - colorRange.min || 1);
                     return getPillarColor(value, isHigherBetter(pillar), colorRange);
                   }).map((color, i) => (
                     <span key={i} className="h-2 w-3.5 first:rounded-l-sm last:rounded-r-sm sm:h-2.5 sm:w-5" style={{ backgroundColor: color }} />
                   ))}
                 </div>
                 <div className="mt-1 flex justify-between text-[9px] tabular-nums text-slate-500 sm:text-[10px]">
-                  <span>{colorRange.min.toFixed(1)}</span>
-                  <span>{colorRange.max.toFixed(1)}</span>
+                  <span>{t(colorRange.min.toFixed(1))}</span>
+                  <span>{t(colorRange.max.toFixed(1))}</span>
                 </div>
               </div>
             ) : null}
@@ -579,18 +585,18 @@ export function WardMapClient({
             {hasGesiOverlay ? (
               <div className="overflow-y-auto rounded-md border border-black/5 bg-white/95 px-2 py-1.5 shadow-md backdrop-blur-sm sm:px-3 sm:py-2">
                 <div className="mb-1 text-[9px] font-medium uppercase tracking-wide text-slate-500 sm:mb-1.5 sm:text-[10px]">
-                  Overlay{selectedSex !== 'all' ? ` · ${selectedSex === 'female' ? 'female' : 'male'}` : ''}
+                  {t('Overlay')}{selectedSex !== 'all' ? ` · ${t(selectedSex)}` : ''}
                 </div>
                 <div className="flex flex-col gap-1">
                   {[...selectedGesiCategories, ...selectedReligions].map((name) => (
                     <span key={name} className="flex items-center gap-1.5 text-[10px] text-slate-700 sm:text-[11px]">
                       <span className="h-2 w-2 shrink-0 rounded-full sm:h-2.5 sm:w-2.5" style={{ backgroundColor: getGesiCategoryColor(name) }} />
-                      <span className="truncate">{name}</span>
+                      <span className="truncate">{t(name)}</span>
                     </span>
                   ))}
                 </div>
                 <p className="mt-1 text-[9px] leading-tight text-slate-400 sm:mt-1.5 sm:text-[10px]">
-                  Bubble size = matching households
+                  {t('Bubble size = matching households')}
                 </p>
               </div>
             ) : null}

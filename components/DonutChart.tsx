@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import { useT } from '@/lib/i18n';
 
 export type DonutSegment = {
   name: string;
@@ -60,6 +61,7 @@ export function DonutChart({
   onActiveChange,
   className = '',
 }: DonutChartProps) {
+  const t = useT();
   const [mounted, setMounted] = useState(false);
   const [activeIndex, setActiveIndex] = useState<number | null>(defaultActiveIndex);
 
@@ -98,7 +100,7 @@ export function DonutChart({
   if (total <= 0) {
     return (
       <div className={`flex items-center justify-center text-sm text-slate-400 ${className}`} style={{ width: size, height: size }}>
-        No data
+        {t('No data')}
       </div>
     );
   }
@@ -152,6 +154,7 @@ export function DonutLegend({
   onHover?: (index: number | null) => void;
   formatValue?: (value: number) => string;
 }) {
+  const t = useT();
   const visible = segments.filter((segment) => segment.value > 0);
   if (visible.length === 0) return null;
 
@@ -174,7 +177,7 @@ export function DonutLegend({
               <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: segment.color }} />
               <span className="truncate">{segment.name}</span>
             </span>
-            <span className="shrink-0 text-sm font-semibold tabular-nums text-slate-900">{formatValue(segment.value)}</span>
+            <span className="shrink-0 text-sm font-semibold tabular-nums text-slate-900">{t(formatValue(segment.value))}</span>
           </button>
         );
       })}

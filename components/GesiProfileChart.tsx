@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { DonutChart, DonutLegend } from '@/components/DonutChart';
+import { useT } from '@/lib/i18n';
 
 const chartColors = ['#0f766e', '#2563eb', '#d97706', '#db2777', '#7c3aed', '#059669'];
 
@@ -14,12 +15,13 @@ export function GesiProfileChart({
   metric: 'religion' | 'household';
   compact?: boolean;
 }) {
+  const t = useT();
   const [activeIndex, setActiveIndex] = useState<number | null>(0);
 
   const baseTitle = metric === 'religion' ? 'Religion' : 'Household type';
   const visibleData = data.filter((item) => item.value > 0);
   const segments = visibleData.map((item, index) => ({
-    name: item.name,
+    name: t(item.name),
     value: item.value,
     color: chartColors[index % chartColors.length],
   }));
@@ -29,15 +31,15 @@ export function GesiProfileChart({
     <section className={`rounded-lg border border-slate-200 bg-white ${compact ? 'p-3 sm:p-4' : 'p-4 sm:p-5'} shadow-sm`}>
       <div className="mb-3 flex items-start justify-between gap-2 sm:gap-3">
         <div className="min-w-0">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500 sm:text-xs">GESI profile</p>
-          <h3 className={`${compact ? 'text-sm' : 'text-base'} mt-1 font-semibold text-slate-900`}>{baseTitle}</h3>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500 sm:text-xs">{t('GESI profile')}</p>
+          <h3 className={`${compact ? 'text-sm' : 'text-base'} mt-1 font-semibold text-slate-900`}>{t(baseTitle)}</h3>
         </div>
-        <span className="shrink-0 text-[11px] text-slate-500 sm:text-xs">% of households</span>
+        <span className="shrink-0 text-[11px] text-slate-500 sm:text-xs">{t('% of households')}</span>
       </div>
 
       {visibleData.length === 0 ? (
         <div className="flex h-28 items-center justify-center text-sm text-slate-400 sm:h-32">
-          No data for the current filter combination.
+          {t('No data for the current filter combination.')}
         </div>
       ) : (
         <div className="grid items-center gap-3 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-4">
@@ -51,7 +53,7 @@ export function GesiProfileChart({
               center={
                 <div className="max-w-[80px] px-1 text-center sm:max-w-[88px]">
                   <p className="truncate text-[10px] font-semibold leading-tight text-slate-900 sm:text-[11px]">{activeItem?.name}</p>
-                  <p className="mt-0.5 text-[10px] tabular-nums text-slate-500">{activeItem?.value.toFixed(1)}%</p>
+                  <p className="mt-0.5 text-[10px] tabular-nums text-slate-500">{t(`${activeItem?.value.toFixed(1)}%`)}</p>
                 </div>
               }
             />

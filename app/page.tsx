@@ -179,7 +179,7 @@ export default function Dashboard() {
           </div> */}
         </header>
 
-        <AboutSection pillar={selectedPillar} municipality={municipality} />
+        <AboutSection pillar={selectedPillar} municipalityId={municipality.id} />
 
         <div className="grid gap-4 sm:gap-6 xl:grid-cols-12">
           <section id="ward-map" className="min-w-0 space-y-4 sm:space-y-6 xl:col-span-7">

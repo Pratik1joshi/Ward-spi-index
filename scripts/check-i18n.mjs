@@ -34,8 +34,8 @@ const report = JSON.parse(read('lib/report-data.json'));
 const text = JSON.parse(read('lib/report-text.json'));
 for (const [id, data] of Object.entries(report)) {
   [data.groups, data.barriers, data.hazards].flat().forEach((item) => used.add(item.name));
-  const { summary, recommendations: rec } = text[id];
-  assert(summary.en && summary.ne && rec.en.length > 0 && rec.en.length === rec.ne.length, `Report text incomplete: ${id}`);
+  const { short, summary, recommendations: rec } = text[id];
+  assert(short.en && short.ne && summary.en && summary.ne && rec.en.length > 0 && rec.en.length === rec.ne.length, `Report text incomplete: ${id}`);
 }
 for (const m of municipalities) assert(report[m.id], `No report for ${m.id}`);
 

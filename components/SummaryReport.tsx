@@ -2,7 +2,7 @@
 
 import { ReactNode } from 'react';
 import { FileText, Printer, X } from 'lucide-react';
-import { Blocks, MethodologySummary, useAboutText } from '@/components/AboutSection';
+import { AboutText, MethodologyText } from '@/components/AboutSection';
 import { LanguageToggle } from '@/components/LanguageToggle';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
@@ -127,7 +127,6 @@ export function Bars({ title, note, items, max, color }: {
 function ReportBody({ id }: { id: ReportId }) {
   const t = useT();
   const lang = useLang();
-  const { about, methodology } = useAboutText();
   const data = reportData[id];
   const text = reportText[id];
   const municipality = municipalities.find((m) => m.id === id);
@@ -180,7 +179,7 @@ function ReportBody({ id }: { id: ReportId }) {
         {t('Scores run from 0 to 100. For prosperity, higher is better. For exclusion, poverty and vulnerability, higher is worse.')}
       </p>
 
-      <Section title={about.title}><Blocks blocks={about.blocks} /></Section>
+      <Section title="About Shared Prosperity Mapping"><AboutText /></Section>
 
       <Section title="Summary">
         <p className="text-base leading-relaxed">{text.summary[lang]}</p>
@@ -226,7 +225,7 @@ function ReportBody({ id }: { id: ReportId }) {
         </p>
       </Section>
 
-      <Section title={methodology.title}><MethodologySummary /></Section>
+      <Section title="Methodology"><MethodologyText /></Section>
 
       <footer className="mt-10 print:mt-4 border-t border-slate-300 pt-3 text-xs leading-relaxed text-slate-600">
         <p>{t('Source: Final Report, Shared Prosperity Mapping, 2026. This summary covers all surveyed households and ignores the dashboard filters.')}</p>

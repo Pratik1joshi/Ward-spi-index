@@ -16,10 +16,19 @@ for (const m of municipalities) [m.name, m.district].forEach((name) => used.add(
 for (const { properties } of JSON.parse(read('lib/ward-shapes.json')).features) used.add(properties.PALIKA);
 for (const h of households) {
   used.add(collapse(h.religion)).add(collapse(h.householdType));
+  h.hazards.forEach((name) => used.add(name));
   Object.values(h.povertyWeights).flat().forEach((item) => used.add(item.name));
 }
 
 Object.values(JSON.parse(read('lib/vulnerability-indicators.json')).labels).flat().forEach((label) => used.add(label));
+
+// Labels kept in code rather than passed to t() directly
+for (const label of ['No climate hazard', 'Very low', 'Low', 'Moderate', 'High', 'Very high', 'Low or minimal', 'Severe', 'Very severe']) used.add(label);
+
+// The two languages of the About text must have the same structure
+const shape = (value) => Array.isArray(value) ? value.map(shape) : value && typeof value === 'object' ? Object.fromEntries(Object.entries(value).map(([k, v]) => [k, k === 'type' ? v : shape(v)])) : Boolean(value);
+const about = JSON.parse(read('lib/about-text.json'));
+assert.deepStrictEqual(shape(about.ne), shape(about.en), 'About text differs in structure between languages');
 
 const report = JSON.parse(read('lib/report-data.json'));
 const text = JSON.parse(read('lib/report-text.json'));

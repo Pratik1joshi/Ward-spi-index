@@ -48,3 +48,17 @@ export function getPercentByPillar(ward: Ward, pillar: Pillar): number {
 export function isHigherBetter(pillar: Pillar): boolean {
   return resolvePillar(pillar) === 'overall';
 }
+
+/** Component rating (1 to 5) as a 0-100 score, the same formula as the indices, so components average to their index. */
+export function componentScore(rating: number): number {
+  return (rating - 1) * 25;
+}
+
+const categories = ['Very low', 'Low', 'Moderate', 'High', 'Very high'];
+const povertyCategories = ['Low or minimal', 'Moderate', 'High', 'Severe', 'Very severe'];
+
+/** Category of a 0-100 score, in steps of 20 (see Methodology). Uses the score as displayed, so 59.96 shown as 60.0 is High. */
+export function getCategory(score: number, pillar: Pillar): string {
+  const step = Math.min(4, Math.floor(Number(score.toFixed(1)) / 20));
+  return (pillar === 'poverty' ? povertyCategories : categories)[step];
+}

@@ -235,6 +235,7 @@ def load(path):
     poverty = {key: [(label, sheet.col(name), weight) for label, name, weight in items] for key, items in POVERTY.items()}
     group_columns = sheet.ticks(sheet.header[kind], GROUPS)
     hazard_columns = sheet.ticks(sheet.header[sheet.col("E-A1.")], HAZARDS)
+    no_hazard = sheet.col("E-A1.", "/No climate hazard")
     barrier_columns = {}
     for question, options in BARRIERS.items():
         prefix = sheet.header[sheet.col(f"C{question} (Detail)")]
@@ -270,6 +271,7 @@ def load(path):
             "hazards": [label for label, column in hazard_columns.items() if ticked(row, column)],
             "barriers": [label for label, column in barrier_columns.items() if ticked(row, column)],
         })
+        assert bool(households[-1]["hazards"]) != ticked(row, no_hazard), "hazard answers contradict each other"
     return households, corrections
 
 
@@ -300,12 +302,14 @@ def average_items(members):
 
 
 def area_record(scores, ei, vi, h_ratio, intensity, contribution, spi_key):
+    for pillar, components in (("exclusion", ei), ("vulnerability", vi)):
+        assert abs(mean(scale(v) for v in components.values()) - scores[pillar]) < 1e-6, f"{pillar} components do not average to the index"
     # Four decimals: the page rounds again to one, and rounding twice can shift a score by 0.1.
     return {
         spi_key: round(scores["spi"], 4),
         "exclusionIndex": round(mean(ei.values()), 2),
         "exclusionPercent": round(scores["exclusion"], 4),
-        "exclusionComponents": {k: round(v, 2) for k, v in ei.items()},
+        "exclusionComponents": {k: round(v, 4) for k, v in ei.items()},
         "povertyIndex": round(scores["poverty"] / 100, 3),
         "povertyPercent": round(scores["poverty"], 4),
         "povertyComponents": {
@@ -314,7 +318,7 @@ def area_record(scores, ei, vi, h_ratio, intensity, contribution, spi_key):
         },
         "vulnerabilityIndex": round(mean(vi.values()), 2),
         "vulnerabilityPercent": round(scores["vulnerability"], 4),
-        "vulnerabilityComponents": {k: round(v, 2) for k, v in vi.items()},
+        "vulnerabilityComponents": {k: round(v, 4) for k, v in vi.items()},
     }
 
 
@@ -354,8 +358,8 @@ def report_record(households, averaged, extra):
         "barriers": top(count("barriers"), 5),
         "hazards": top(count("hazards")),
         # Components on the survey's 1-5 scale; poverty as each indicator's share (%) of measured poverty.
-        "exclusion": {k: round(mean(w["ei"][k] for w in averaged), 2) for k in EXCLUSION},
-        "vulnerability": {k: round(mean(w["vi"][k] for w in averaged), 2) for k in VULNERABILITY},
+        "exclusion": {k: round(mean(w["ei"][k] for w in averaged), 4) for k in EXCLUSION},
+        "vulnerability": {k: round(mean(w["vi"][k] for w in averaged), 4) for k in VULNERABILITY},
         "poverty": sorted(
             ({"name": i["name"], "value": round(i["value"], 1)} for items in contributions(households).values() for i in items),
             key=lambda i: -i["value"],
@@ -404,9 +408,10 @@ def main(path):
         "deprivationSum": round(h["score"] / 18, 6), "ifExceeds033": int(h["score"] >= POOR_AT),
         "exclusionPercent": round(scale(mean(h["ei"].values())), 2),
         "vulnerabilityPercent": round(scale(mean(h["vi"].values())), 2),
-        "exclusionComponents": {k: round(v, 2) for k, v in h["ei"].items()},
+        "exclusionComponents": {k: round(v, 3) for k, v in h["ei"].items()},
         "povertyWeights": h["weights"],
-        "vulnerabilityComponents": {k: round(v, 2) for k, v in h["vi"].items()},
+        "vulnerabilityComponents": {k: round(v, 3) for k, v in h["vi"].items()},
+        "hazards": h["hazards"],
     } for h in households]
 
     def write(name, data, **options):

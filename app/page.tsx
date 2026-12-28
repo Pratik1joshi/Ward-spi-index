@@ -4,9 +4,11 @@ import { useMemo, useState } from 'react';
 import { MapPinned } from 'lucide-react';
 import { municipalities, households } from '@/lib/data';
 import { Municipality, Pillar, Ward } from '@/lib/types';
+import { AboutSection } from '@/components/AboutSection';
 import { KPICards } from '@/components/KPICards';
 import { SPIGaugeChart } from '@/components/SPIGaugeChart';
 import { GesiProfileChart } from '@/components/GesiProfileChart';
+import { HazardProfileChart } from '@/components/HazardProfileChart';
 import { HouseholdHeadPie } from '@/components/HouseholdHeadPie';
 import { WardAverageChart } from '@/components/WardAverageChart';
 import { WardRankingsTable } from '@/components/WardRankingsTable';
@@ -177,6 +179,8 @@ export default function Dashboard() {
           </div> */}
         </header>
 
+        <AboutSection pillar={selectedPillar} municipality={municipality} />
+
         <div className="grid gap-4 sm:gap-6 xl:grid-cols-12">
           <section id="ward-map" className="min-w-0 space-y-4 sm:space-y-6 xl:col-span-7">
             <MapSection
@@ -260,6 +264,7 @@ export default function Dashboard() {
                   <div className="mt-3 grid gap-3 sm:gap-4">
                     <GesiProfileChart data={summary.religion} metric="religion" compact />
                     <GesiProfileChart data={summary.householdType} metric="household" compact />
+                    <HazardProfileChart data={summary.hazards} />
                   </div>
                 </section>
               </>

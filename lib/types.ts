@@ -59,6 +59,8 @@ export interface Household {
   /** Weighted deprivation per indicator (W1.1–W3.6); converted to contribution % among the poor at summary time. */
   povertyWeights: Pick<PovertyComponents, 'health' | 'education' | 'livingStandards'>;
   vulnerabilityComponents: VulnerabilityComponents;
+  /** Climate hazards the household named (E-A1). Empty means it reported none. */
+  hazards: string[];
 }
 
 // Municipality data structure

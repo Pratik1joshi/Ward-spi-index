@@ -69,10 +69,23 @@ function distribution(households: Household[], pick: (household: Household) => s
     .sort((a, b) => b.value - a.value);
 }
 
+export const NO_HAZARD = 'No climate hazard';
+
+/** Share of households naming each hazard. Households can name several, so shares pass 100% together. */
+function hazardShares(households: Household[]): { name: string; value: number }[] {
+  const counts = new Map<string, number>();
+  for (const { hazards } of households) {
+    for (const name of hazards.length > 0 ? hazards : [NO_HAZARD]) counts.set(name, (counts.get(name) ?? 0) + 1);
+  }
+  return [...counts.entries()]
+    .map(([name, count]) => ({ name, value: (100 * count) / households.length }))
+    .sort((a, b) => Number(a.name === NO_HAZARD) - Number(b.name === NO_HAZARD) || b.value - a.value);
+}
+
 function averageComponents<T extends Record<string, number>>(items: T[], keys: (keyof T)[]): T {
   const result = {} as T;
   for (const key of keys) {
-    result[key] = Number((items.reduce((sum, item) => sum + item[key], 0) / items.length).toFixed(2)) as T[keyof T];
+    result[key] = Number((items.reduce((sum, item) => sum + item[key], 0) / items.length).toFixed(4)) as T[keyof T];
   }
   return result;
 }
@@ -133,6 +146,7 @@ export interface HouseholdSummary {
   maleHeaded: number;
   religion: { name: string; value: number }[];
   householdType: { name: string; value: number }[];
+  hazards: { name: string; value: number }[];
   spi: number;
   exclusionPercent: number;
   povertyPercent: number;
@@ -167,6 +181,7 @@ export function summarizeHouseholds(filtered: Household[]): HouseholdSummary | n
     maleHeaded: Number((100 - (100 * female) / filtered.length).toFixed(1)),
     religion: distribution(filtered, (household) => household.religion),
     householdType: distribution(filtered, (household) => household.householdType),
+    hazards: hazardShares(filtered),
     spi,
     exclusionPercent,
     povertyPercent: poverty.povertyPercent,

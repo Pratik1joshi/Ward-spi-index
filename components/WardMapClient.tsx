@@ -7,7 +7,7 @@ import type { Feature, FeatureCollection, Geometry } from 'geojson';
 import { Card } from '@/components/ui/card';
 import { MunicipalitySelector, PillarSelector, WardFilterSelector, GesiCategorySelector, HouseholdSexSelector } from '@/components/Selectors';
 import { getGesiCategoryColor, buildGesiConicGradient, getPillarColor } from '@/lib/colors';
-import { isHigherBetter } from '@/lib/data';
+import { getCategory, isHigherBetter } from '@/lib/data';
 import wardShapes from '@/lib/ward-shapes.json';
 import { getSummaryValue, HouseholdSex, HouseholdSummary, uniqueCollapsedLabels } from '@/lib/households';
 import { Household, Municipality, Pillar, Ward } from '@/lib/types';
@@ -99,12 +99,13 @@ function wardTooltipHtml(t: Translate, {
   if (!summary) {
     return `${title}${areaLabel ? `<br />${t('Area')}: ${areaLabel}` : ''}`;
   }
+  const score = (value: number, pillar: Pillar) => `${t(value.toFixed(1))} (${t(getCategory(value, pillar))})`;
   return (
     `${title}<br />` +
-    `${t('SPI')}: ${t(summary.spi.toFixed(1))}<br />` +
-    `${t('Exclusion')}: ${t(summary.exclusionPercent.toFixed(1))}<br />` +
-    `${t('Poverty')}: ${t(summary.povertyPercent.toFixed(1))}<br />` +
-    `${t('Vulnerability')}: ${t(summary.vulnerabilityPercent.toFixed(1))}` +
+    `${t('SPI')}: ${score(summary.spi, 'overall')}<br />` +
+    `${t('Exclusion')}: ${score(summary.exclusionPercent, 'exclusion')}<br />` +
+    `${t('Poverty')}: ${score(summary.povertyPercent, 'poverty')}<br />` +
+    `${t('Vulnerability')}: ${score(summary.vulnerabilityPercent, 'vulnerability')}` +
     (areaLabel ? `<br />${t('Area')}: ${areaLabel}` : '')
   );
 }
@@ -579,6 +580,9 @@ export function WardMapClient({
                   <span>{t(colorRange.min.toFixed(1))}</span>
                   <span>{t(colorRange.max.toFixed(1))}</span>
                 </div>
+                <p className="mt-1 text-[10px] leading-tight text-slate-600">
+                  {t('Compares wards on this map: green is best here, red is worst.')}
+                </p>
               </div>
             ) : null}
 

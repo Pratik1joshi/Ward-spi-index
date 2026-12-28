@@ -11,6 +11,7 @@ import {
   YAxis,
 } from 'recharts';
 import { ExclusionComponents, PovertyComponents, VulnerabilityComponents } from '@/lib/types';
+import { componentScore } from '@/lib/data';
 import { useT } from '@/lib/i18n';
 import vulnerabilityIndicators from '@/lib/vulnerability-indicators.json';
 
@@ -18,9 +19,8 @@ const cardClass = 'rounded-lg border border-slate-200 bg-white p-3 shadow-sm sm:
 const headerClass = 'mb-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500 sm:text-xs';
 const titleClass = 'text-sm font-semibold text-slate-900';
 
-/** Component scores are on a 1–5 scale; show as 0–100 without a % symbol. */
-function toPercentScore(value: number): number {
-  return Number(((value / 5) * 100).toFixed(1));
+function toPercentScore(rating: number): number {
+  return Number(componentScore(rating).toFixed(1));
 }
 
 export function ExclusionRadarChart({ components }: { components: ExclusionComponents }) {

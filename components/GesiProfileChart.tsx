@@ -63,6 +63,11 @@ export function GesiProfileChart({
           </div>
         </div>
       )}
+      {metric === 'household' ? (
+        <p className="mt-3 text-xs leading-relaxed text-slate-500">
+          {t('Each household is counted here under one type only. The summary report counts it in every group it belongs to, so its numbers can differ.')}
+        </p>
+      ) : null}
     </section>
   );
 }

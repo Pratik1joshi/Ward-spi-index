@@ -2,10 +2,11 @@
 
 import { ReactNode } from 'react';
 import { FileText, Printer, X } from 'lucide-react';
+import { Blocks, MethodologySummary, useAboutText } from '@/components/AboutSection';
 import { LanguageToggle } from '@/components/LanguageToggle';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import { municipalities } from '@/lib/data';
+import { componentScore, municipalities } from '@/lib/data';
 import { useLang, useT } from '@/lib/i18n';
 import reportData from '@/lib/report-data.json';
 import reportText from '@/lib/report-text.json';
@@ -94,13 +95,12 @@ function ScoreTable({ heading, rows, ranked }: { heading: string; rows: ScoreRow
   );
 }
 
-function Bars({ title, note, items, max, color, digits = 1 }: {
+export function Bars({ title, note, items, max, color }: {
   title: string;
   note: string;
   items: { name: string; value: number }[];
   max: number;
   color: string;
-  digits?: number;
 }) {
   const t = useT();
   return (
@@ -112,7 +112,7 @@ function Bars({ title, note, items, max, color, digits = 1 }: {
           <li key={item.name} className="text-sm">
             <div className="flex justify-between gap-3">
               <span>{t(item.name)}</span>
-              <span className="font-semibold tabular-nums">{t(item.value.toFixed(digits))}</span>
+              <span className="font-semibold tabular-nums">{t(item.value.toFixed(1))}</span>
             </div>
             <div className="mt-1 h-1.5 bg-slate-100">
               <div className="h-full" style={{ width: `${Math.min(100, (item.value / max) * 100)}%`, backgroundColor: color }} />
@@ -127,6 +127,7 @@ function Bars({ title, note, items, max, color, digits = 1 }: {
 function ReportBody({ id }: { id: ReportId }) {
   const t = useT();
   const lang = useLang();
+  const { about, methodology } = useAboutText();
   const data = reportData[id];
   const text = reportText[id];
   const municipality = municipalities.find((m) => m.id === id);
@@ -136,7 +137,7 @@ function ReportBody({ id }: { id: ReportId }) {
   const share = (items: { name: string; households: number }[]) =>
     items.map((item) => ({ name: item.name, value: (100 * item.households) / data.average.households }));
   const components = (values: Record<string, number>, labels: Record<string, string>) =>
-    Object.entries(values).map(([key, value]) => ({ name: labels[key], value })).sort((a, b) => b.value - a.value);
+    Object.entries(values).map(([key, value]) => ({ name: labels[key], value: componentScore(value) })).sort((a, b) => b.value - a.value);
   const groups: ScoreRow[] = [
     ...data.groups.map((group) => ({ ...group, id: group.name })),
     { ...data.average, id: 'average', name: 'All surveyed households', emphasis: true },
@@ -179,6 +180,8 @@ function ReportBody({ id }: { id: ReportId }) {
         {t('Scores run from 0 to 100. For prosperity, higher is better. For exclusion, poverty and vulnerability, higher is worse.')}
       </p>
 
+      <Section title={about.title}><Blocks blocks={about.blocks} /></Section>
+
       <Section title="Summary">
         <p className="text-base leading-relaxed">{text.summary[lang]}</p>
       </Section>
@@ -205,11 +208,11 @@ function ReportBody({ id }: { id: ReportId }) {
 
       <Section title="What drives the scores">
         <div className="grid gap-x-10 gap-y-7 sm:grid-cols-2 print:grid-cols-2">
-          <Bars title="Exclusion" note="Average rating from 1 to 5, higher is worse" items={components(data.exclusion, exclusionLabels)} max={5} digits={2} color={pillars[0].color} />
+          <Bars title="Exclusion" note="Score from 0 to 100, higher is worse" items={components(data.exclusion, exclusionLabels)} max={100} color={pillars[0].color} />
           <Bars title="Barriers households mention most" note="% of households, more than one answer possible" items={share(data.barriers)} max={100} color={pillars[0].color} />
           <Bars title="Poverty" note="Share of measured poverty, %" items={data.poverty.slice(0, 5)} max={50} color={pillars[1].color} />
           <div className="space-y-7">
-            <Bars title="Vulnerability" note="Average rating from 1 to 5, higher is worse" items={components(data.vulnerability, vulnerabilityLabels)} max={5} digits={2} color={pillars[2].color} />
+            <Bars title="Vulnerability" note="Score from 0 to 100, higher is worse" items={components(data.vulnerability, vulnerabilityLabels)} max={100} color={pillars[2].color} />
             <Bars title="Climate hazards affecting households" note="% of households, more than one answer possible" items={share(data.hazards)} max={100} color={pillars[2].color} />
           </div>
         </div>
@@ -222,6 +225,8 @@ function ReportBody({ id }: { id: ReportId }) {
           {municipality ? t('The average of all households can differ slightly from the municipality score, which is the average of its wards.') : null}
         </p>
       </Section>
+
+      <Section title={methodology.title}><MethodologySummary /></Section>
 
       <footer className="mt-10 print:mt-4 border-t border-slate-300 pt-3 text-xs leading-relaxed text-slate-600">
         <p>{t('Source: Final Report, Shared Prosperity Mapping, 2026. This summary covers all surveyed households and ignores the dashboard filters.')}</p>

@@ -5,7 +5,7 @@ import { Card } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Button } from '@/components/ui/button';
 import { useState } from 'react';
-import { isHigherBetter, resolvePillar } from '@/lib/data';
+import { getCategory, isHigherBetter, resolvePillar } from '@/lib/data';
 import { getPillarColor } from '@/lib/colors';
 import { getSummaryValue, HouseholdSummary } from '@/lib/households';
 import { useT } from '@/lib/i18n';
@@ -90,7 +90,7 @@ export function WardRankingsTable({ municipality, pillar, limit = 5, onWardSelec
               </div>
               <span className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold tabular-nums text-slate-900">
                 <i className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: color }} />
-                {t(formatScore(percent))}
+                {t(formatScore(percent))} <span className="text-xs font-normal text-slate-500">{t(getCategory(percent, activePillar))}</span>
               </span>
             </button>
           );
@@ -131,7 +131,7 @@ export function WardRankingsTable({ municipality, pillar, limit = 5, onWardSelec
                   <TableCell className="text-right">
                     <span className="inline-flex items-center justify-end gap-2 font-semibold tabular-nums text-slate-900">
                       <i className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: color }} />
-                      {t(formatScore(percent))}
+                      {t(formatScore(percent))} <span className="text-xs font-normal text-slate-500">{t(getCategory(percent, activePillar))}</span>
                     </span>
                   </TableCell>
                   <TableCell className="text-center">

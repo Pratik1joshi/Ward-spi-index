@@ -23,7 +23,7 @@ for (const h of households) {
 Object.values(JSON.parse(read('lib/vulnerability-indicators.json')).labels).flat().forEach((label) => used.add(label));
 
 // Labels kept in code rather than passed to t() directly
-for (const label of ['Show less', 'Show more', 'Composite SPI', 'Municipality summary', 'Overall summary', 'Principal constraint', 'Most affected households', 'Priority wards', 'Recommended focus', 'No climate hazard', 'Very low', 'Low', 'Moderate', 'High', 'Very high', 'Low / minimal', 'Severe', 'Very severe']) used.add(label);
+for (const label of ['Health', 'Education', 'Living standard', 'Show less', 'Show more', 'Composite SPI', 'Municipality summary', 'Overall summary', 'Principal constraint', 'Most affected households', 'Priority wards', 'Recommended focus', 'No climate hazard', 'Very low', 'Low', 'Moderate', 'High', 'Very high', 'Low / minimal', 'Severe', 'Very severe']) used.add(label);
 
 // The two languages of the About text must have the same structure
 const shape = (value) => Array.isArray(value) ? value.map(shape) : value && typeof value === 'object' ? Object.fromEntries(Object.entries(value).map(([k, v]) => [k, k === 'type' ? v : shape(v)])) : Boolean(value);
@@ -33,7 +33,7 @@ assert.deepStrictEqual(shape(about.ne), shape(about.en), 'About text differs in 
 const report = JSON.parse(read('lib/report-data.json'));
 const text = JSON.parse(read('lib/report-text.json'));
 for (const [id, data] of Object.entries(report)) {
-  [data.groups, data.barriers, data.hazards].flat().forEach((item) => used.add(item.name));
+  [data.groups, data.barriers].flat().forEach((item) => used.add(item.name));
   const { panel, summary, recommendations: rec } = text[id];
   assert(['title', 'text', 'constraint', 'affected', 'wards', 'focus'].every((key) => panel[key].en && panel[key].ne), `Panel text incomplete: ${id}`);
   assert(summary.en && summary.ne && rec.en.length > 0 && rec.en.length === rec.ne.length, `Report text incomplete: ${id}`);

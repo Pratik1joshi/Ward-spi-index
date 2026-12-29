@@ -315,7 +315,7 @@ def area_record(scores, ei, vi, h_ratio, intensity, contribution, spi_key):
         "povertyPercent": round(scores["poverty"], 4),
         "povertyComponents": {
             "headcountRatio": round(h_ratio, 3), "intensity": round(intensity, 3),
-            **{k: [{"name": i["name"], "value": round(i["value"], 2)} for i in items] for k, items in contribution.items()},
+            **{k: [{"name": i["name"], "value": round(i["value"], 4)} for i in items] for k, items in contribution.items()},
         },
         "vulnerabilityIndex": round(mean(vi.values()), 2),
         "vulnerabilityPercent": round(scores["vulnerability"], 4),
@@ -345,7 +345,7 @@ def municipality_values(wards, households):
     }
 
 
-def report_record(households, averaged, extra):
+def report_record(households, extra):
     rounded = lambda members: {"households": len(members), **{k: round(v, 1) for k, v in score(members).items()}}
     count = lambda field: Counter(label for h in households for label in h[field])
     members = {label: [h for h in households if label in h["groups"]] for label, _ in GROUPS}
@@ -357,14 +357,6 @@ def report_record(households, averaged, extra):
         "average": rounded(households),
         "groups": sorted(({"name": k, **rounded(v)} for k, v in members.items() if len(v) >= MIN_GROUP), key=lambda g: g["spi"]),
         "barriers": top(count("barriers"), 5),
-        "hazards": top(count("hazards")),
-        # Components on the survey's 1-5 scale; poverty as each indicator's share (%) of measured poverty.
-        "exclusion": {k: round(mean(w["ei"][k] for w in averaged), 4) for k in EXCLUSION},
-        "vulnerability": {k: round(mean(w["vi"][k] for w in averaged), 4) for k in VULNERABILITY},
-        "poverty": sorted(
-            ({"name": i["name"], "value": round(i["value"], 1)} for items in contributions(households).values() for i in items),
-            key=lambda i: -i["value"],
-        ),
     }
 
 
@@ -397,11 +389,11 @@ def main(path):
                 for n, value in values.items()
             ],
         })
-        report[place] = report_record(own, list(values.values()), {"areaKm2": area, "population": population})
+        report[place] = report_record(own, {"areaKm2": area, "population": population})
     overall = municipality_values(all_wards, households)
     for pillar, expected in EXPECTED_ALL.items():
         assert round(overall["scores"][pillar], 1) == expected, f"all {pillar}: {overall['scores'][pillar]:.3f}"
-    report["all"] = report_record(households, all_wards, {
+    report["all"] = report_record(households, {
         "areaKm2": round(sum(p[4] for p in PLACES.values()), 2), "population": sum(p[5] for p in PLACES.values()),
     })
 

@@ -72,7 +72,7 @@ function distribution(households: Household[], pick: (household: Household) => s
 export const NO_HAZARD = 'No climate hazard';
 
 /** Share of households naming each hazard. Households can name several, so shares pass 100% together. */
-function hazardShares(households: Household[]): { name: string; value: number }[] {
+export function hazardShares(households: Household[]): { name: string; value: number }[] {
   const counts = new Map<string, number>();
   for (const { hazards } of households) {
     for (const name of hazards.length > 0 ? hazards : [NO_HAZARD]) counts.set(name, (counts.get(name) ?? 0) + 1);

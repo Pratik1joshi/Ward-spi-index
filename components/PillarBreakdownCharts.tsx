@@ -55,7 +55,7 @@ export function ExclusionRadarChart({ components }: { components: ExclusionCompo
             contentStyle={{ borderRadius: 8, borderColor: '#e2e8f0', fontSize: 12 }}
           />
           <Bar dataKey="value" fill="#3f6f9e" radius={[6, 6, 0, 0]}>
-            <LabelList dataKey="value" position="top" fill="#475569" fontSize={11} formatter={(v: number) => t(v)} />
+            <LabelList dataKey="value" position="top" fill="#475569" fontSize={11} formatter={(v: number) => t(v.toFixed(1))} />
           </Bar>
         </BarChart>
       </ResponsiveContainer>
@@ -128,7 +128,7 @@ export function VulnerabilityRadarChart({ components, areaId }: { components: Vu
             }
           />
           <Bar dataKey="value" fill="#4caf50" radius={[6, 6, 0, 0]}>
-            <LabelList dataKey="value" position="top" fill="#475569" fontSize={11} formatter={(v: number) => t(v)} />
+            <LabelList dataKey="value" position="top" fill="#475569" fontSize={11} formatter={(v: number) => t(v.toFixed(1))} />
           </Bar>
         </BarChart>
       </ResponsiveContainer>
@@ -136,7 +136,7 @@ export function VulnerabilityRadarChart({ components, areaId }: { components: Vu
   );
 }
 
-const mpiGroupColor = { health: '#d97706', education: '#2563eb', livingStandards: '#0f766e' };
+export const mpiGroupColor = { health: '#d97706', education: '#2563eb', livingStandards: '#0f766e' };
 
 export function PovertyContributionChart({ components }: { components: PovertyComponents }) {
   const t = useT();
@@ -170,8 +170,8 @@ export function PovertyContributionChart({ components }: { components: PovertyCo
               <BarChart data={data} layout="vertical" margin={{ top: 4, left: 0, right: 36, bottom: 4 }} barSize={18}>
                 <XAxis type="number" hide domain={[0, 'dataMax']} />
                 <YAxis type="category" dataKey="name" tickFormatter={(name: string) => t(name)} width={132} axisLine={false} tickLine={false} tick={{ fill: '#64748b', fontSize: 11 }} />
-                <Tooltip cursor={{ fill: '#f1f5f9' }} labelFormatter={(name) => t(name)} formatter={(value: number) => [t(value), t('Contribution')]} contentStyle={{ borderRadius: 8, borderColor: '#e2e8f0', fontSize: 12 }} />
-                <Bar dataKey="value" radius={[0, 4, 4, 0]} label={{ position: 'right', fill: '#64748b', fontSize: 11, formatter: (v: number) => t(v) }}>
+                <Tooltip cursor={{ fill: '#f1f5f9' }} labelFormatter={(name) => t(name)} formatter={(value: number) => [t(value.toFixed(1)), t('Contribution')]} contentStyle={{ borderRadius: 8, borderColor: '#e2e8f0', fontSize: 12 }} />
+                <Bar dataKey="value" radius={[0, 4, 4, 0]} label={{ position: 'right', fill: '#64748b', fontSize: 11, formatter: (v: number) => t(v.toFixed(1)) }}>
                   {data.map((entry) => <Cell key={entry.name} fill={entry.color} />)}
                 </Bar>
               </BarChart>

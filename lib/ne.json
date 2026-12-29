@@ -232,5 +232,6 @@
   "The summary describes the whole municipality and does not change with the ward or household filters.": "सारांशले सिंगो पालिकालाई जनाउँछ; वडा वा घरधुरी फिल्टर बदले पनि यो परिवर्तन हुँदैन।",
   "Composite SPI": "समग्र SPI",
   "Show less": "कम देखाउनुहोस्",
-  "Show more": "थप देखाउनुहोस्"
+  "Show more": "थप देखाउनुहोस्",
+  "{0}% of households are poor": "{0}% घरपरिवार गरिब छन्"
 }

@@ -74,7 +74,7 @@ export function AboutSection({ pillar, place, filtered }: { pillar: Pillar; plac
         <ChevronDown className={`h-3.5 w-3.5 ${open ? 'rotate-180' : ''}`} />
       </button>
       <div className={`min-w-0 p-4 sm:p-5 ${open ? '' : 'lg:col-span-2'}`}>
-        <p className={`${label} pr-28`}>{t(place.id === 'all' ? 'Overall summary' : 'Municipality summary')}</p>
+        <p className={`${label} pr-28`}>{place.id === 'all' ? t('Overall summary') : t('{0} Summary', t(place.name))}</p>
         <h2 className="mt-2.5 text-lg font-semibold leading-snug sm:mt-1 sm:text-xl">{panel.title[lang]}</h2>
         <div id="summary-details" hidden={!open}>
           <p className="mt-1.5 text-sm leading-relaxed text-slate-700">{panel.text[lang]}</p>
@@ -115,8 +115,9 @@ export function AboutSection({ pillar, place, filtered }: { pillar: Pillar; plac
   );
 }
 
-export function AboutText({ className }: { className: string }) {
-  return <p className={className}>{aboutText[useLang()].about}</p>;
+/** `intro` introduces the dashboard, `about` the project (used in the report). */
+export function AboutText({ text, className }: { text: 'intro' | 'about'; className: string }) {
+  return <p className={className}>{aboutText[useLang()][text]}</p>;
 }
 
 export function MethodologyText({ municipalityId }: { municipalityId: string }) {

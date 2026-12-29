@@ -1,5 +1,6 @@
 {
  "en": {
+  "intro": "This dashboard presents the results of Shared Prosperity Mapping under the Initiative for Shared Prosperity in Koshi River Basin in Nepal (ISPKN), based on a survey of 3,151 households in six municipalities (Kepilasgadhi, Halesi Tuwachung, Sunkoshi, Belaka, Gadhi and Hanumannagar Kankalini). Municipalities can use these results to identify priority wards and households, allocate budgets, design targeted programmes, plan for disaster resilience and monitor progress.",
   "about": "Shared Prosperity Mapping assesses whether development gains are reaching the bottom 40 percent of households in each ward, which groups are being bypassed, and why. It covers 54 wards in six municipalities and was carried out under the Initiative for Shared Prosperity in Koshi River Basin in Nepal (ISPKN).",
   "method": {
    "overall": [
@@ -22,6 +23,7 @@
   "data": "Based on a survey of 3,151 households in 2026, along with interviews, group discussions and participatory mapping. The results are not national estimates, and figures for small wards and groups are indicative only."
  },
  "ne": {
+  "intro": "यो ड्यासबोर्डले नेपालको कोशी नदी बेसिनमा साझा समृद्धिका लागि पहल (ISPKN) अन्तर्गत छ वटा पालिका (केपिलासगढी, हलेसी तुवाचुङ, सुनकोशी, बेलका, गढी र हनुमाननगर कङ्कालिनी) का ३,१५१ घरधुरीको सर्वेक्षणमा आधारित साझा समृद्धि नक्साङ्कनका नतिजा प्रस्तुत गर्छ। पालिकाहरूले प्राथमिकताका वडा र घरधुरी पहिचान गर्न, बजेट विनियोजन गर्न, लक्षित कार्यक्रम तर्जुमा गर्न, विपद् उत्थानशीलतासम्बन्धी योजना बनाउन तथा प्रगति अनुगमन गर्न यी नतिजा प्रयोग गर्न सक्छन्।",
   "about": "साझा समृद्धि नक्साङ्कनले प्रत्येक वडाका तल्लो ४० प्रतिशत घरधुरीसम्म विकासको लाभ पुगिरहेको छ कि छैन, कुन समूह छुटिरहेका छन् र किन भन्ने मूल्याङ्कन गर्छ। यसले छ वटा पालिकाका ५४ वडा समेट्छ र नेपालको कोशी नदी बेसिनमा साझा समृद्धिका लागि पहल (ISPKN) अन्तर्गत सम्पन्न गरिएको हो।",
   "method": {
    "overall": [

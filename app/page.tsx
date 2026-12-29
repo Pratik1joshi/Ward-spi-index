@@ -140,8 +140,8 @@ export default function Dashboard() {
       <div className="mx-auto w-full max-w-[1600px]">
         <header className="flex items-start justify-between gap-3 sm:gap-4">
           <div className="min-w-0">
-            <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl md:text-4xl">
-              {t(municipality.name)}
+            <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+              {t('Initiative for Shared Prosperity in Koshi River Basin in Nepal (ISPKN)')}
             </h1>
             <p className="mt-2 max-w-3xl text-sm font-medium text-slate-600 sm:text-base">
               {t(projectTitle)}
@@ -159,7 +159,7 @@ export default function Dashboard() {
           </div> */}
         </header>
 
-        <AboutText className="mt-2 mb-4 text-sm leading-relaxed text-slate-700" />
+        <AboutText text="intro" className="mt-2 mb-4 text-sm leading-relaxed text-slate-700" />
         <AboutSection pillar={selectedPillar} place={municipality} filtered={Boolean(ward) || !useAggregateMetrics} />
 
         <div className="grid gap-4 sm:gap-6 xl:grid-cols-12">

@@ -204,7 +204,7 @@ function ReportBody({ id }: { id: ReportId }) {
         {t('Scores run from 0 to 100. For prosperity, higher is better. For exclusion, poverty and vulnerability, higher is worse.')}
       </p>
 
-      <Section title="About Shared Prosperity Mapping"><AboutText className="text-base leading-relaxed" /></Section>
+      <Section title="About Shared Prosperity Mapping"><AboutText text="about" className="text-base leading-relaxed" /></Section>
 
       <Section title="Summary">
         <p className="text-base leading-relaxed">{text.summary[lang]}</p>

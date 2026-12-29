@@ -1,4 +1,5 @@
 {
+  "Initiative for Shared Prosperity in Koshi River Basin in Nepal (ISPKN)": "नेपालको कोशी नदी बेसिनमा साझा समृद्धिका लागि पहल (ISPKN)",
   "Shared Prosperity Mapping in six municipalities in Koshi River Basin, Nepal": "नेपालको कोशी नदी बेसिनका छ वटा पालिकामा साझा समृद्धि नक्साङ्कन",
   "Prepared by Innovative Engineering Services Pvt. Ltd.": "तयारकर्ता: इनोभेटिभ इन्जिनियरिङ सर्भिसेज प्रा. लि.",
   "Language": "भाषा",
@@ -222,7 +223,6 @@
   "Poor roads": "खराब सडक",
   "Reach of development programs": "विकास कार्यक्रमको पहुँच",
   "Seasonal road blockage": "मौसमी सडक अवरोध",
-  "Municipality summary": "पालिकाको सारांश",
   "Overall summary": "समग्र सारांश",
   "Principal constraint": "मुख्य अवरोध",
   "Most affected households": "सबैभन्दा प्रभावित घरधुरी",
@@ -233,5 +233,6 @@
   "Composite SPI": "समग्र SPI",
   "Show less": "कम देखाउनुहोस्",
   "Show more": "थप देखाउनुहोस्",
-  "{0}% of households are poor": "{0}% घरपरिवार गरिब छन्"
+  "{0}% of households are poor": "{0}% घरपरिवार गरिब छन्",
+  "{0} Summary": "{0}को सारांश"
 }

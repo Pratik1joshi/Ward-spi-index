@@ -23,7 +23,7 @@ for (const h of households) {
 Object.values(JSON.parse(read('lib/vulnerability-indicators.json')).labels).flat().forEach((label) => used.add(label));
 
 // Labels kept in code rather than passed to t() directly
-for (const label of ['Health', 'Education', 'Living standard', 'Show less', 'Show more', 'Composite SPI', 'Municipality summary', 'Overall summary', 'Principal constraint', 'Most affected households', 'Priority wards', 'Recommended focus', 'No climate hazard', 'Very low', 'Low', 'Moderate', 'High', 'Very high', 'Low / minimal', 'Severe', 'Very severe']) used.add(label);
+for (const label of ['Health', 'Education', 'Living standard', 'Show less', 'Show more', 'Composite SPI', 'Overall summary', 'Principal constraint', 'Most affected households', 'Priority wards', 'Recommended focus', 'No climate hazard', 'Very low', 'Low', 'Moderate', 'High', 'Very high', 'Low / minimal', 'Severe', 'Very severe']) used.add(label);
 
 // The two languages of the About text must have the same structure
 const shape = (value) => Array.isArray(value) ? value.map(shape) : value && typeof value === 'object' ? Object.fromEntries(Object.entries(value).map(([k, v]) => [k, k === 'type' ? v : shape(v)])) : Boolean(value);

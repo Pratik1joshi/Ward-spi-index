@@ -2,9 +2,9 @@
 
 import { useMemo, useState } from 'react';
 import { MapPinned } from 'lucide-react';
-import { municipalities, households } from '@/lib/data';
+import { allMunicipalities, municipalities, households } from '@/lib/data';
 import { Municipality, Pillar, Ward } from '@/lib/types';
-import { AboutSection } from '@/components/AboutSection';
+import { AboutSection, AboutText } from '@/components/AboutSection';
 import { KPICards } from '@/components/KPICards';
 import { SPIGaugeChart } from '@/components/SPIGaugeChart';
 import { GesiProfileChart } from '@/components/GesiProfileChart';
@@ -20,7 +20,7 @@ import { SummaryReport } from '@/components/SummaryReport';
 import { useT } from '@/lib/i18n';
 
 const projectTitle = 'Shared Prosperity Mapping in six municipalities in Koshi River Basin, Nepal';
-const ALL_MUNICIPALITIES_ID = 'all';
+const ALL_MUNICIPALITIES_ID = allMunicipalities.id;
 
 function applyAggregateMetrics(
   summary: HouseholdSummary | null,
@@ -40,25 +40,6 @@ function applyAggregateMetrics(
   };
 }
 
-function buildAllMunicipalitiesView(): Municipality {
-  const wards = municipalities.flatMap((municipality) =>
-    municipality.wards.map((ward) => ({ ...ward, name: `${municipality.name} · ${ward.name}` }))
-  );
-  const average = (values: number[]) => values.reduce((sum, value) => sum + value, 0) / (values.length || 1);
-  return {
-    id: ALL_MUNICIPALITIES_ID,
-    name: 'All Municipalities',
-    district: 'Koshi River Basin',
-    overallSpi: average(municipalities.map((item) => item.overallSpi)),
-    exclusionIndex: average(municipalities.map((item) => item.exclusionIndex)),
-    povertyIndex: average(municipalities.map((item) => item.povertyIndex)),
-    vulnerabilityIndex: average(municipalities.map((item) => item.vulnerabilityIndex)),
-    wards,
-  };
-}
-
-const allMunicipalitiesView = buildAllMunicipalitiesView();
-
 function findMunicipalityIdForWard(wardId: string): string | undefined {
   return municipalities.find((item) => item.wards.some((ward) => ward.id === wardId))?.id;
 }
@@ -72,8 +53,8 @@ export default function Dashboard() {
   const [selectedHouseholdTypes, setSelectedHouseholdTypes] = useState<string[]>([]);
   const [selectedReligions, setSelectedReligions] = useState<string[]>([]);
   const municipality = selectedMunicipalityId === ALL_MUNICIPALITIES_ID
-    ? allMunicipalitiesView
-    : municipalities.find((m) => m.id === selectedMunicipalityId) ?? allMunicipalitiesView;
+    ? allMunicipalities
+    : municipalities.find((m) => m.id === selectedMunicipalityId) ?? allMunicipalities;
   const ward = selectedWardId ? municipality.wards.find((item) => item.id === selectedWardId) : undefined;
   const contextLabel = ward ? ward.name : municipality.name;
 
@@ -114,7 +95,7 @@ export default function Dashboard() {
   const comparisonSummary = useMemo(
     () => applyAggregateMetrics(
       summarizeHouseholds(comparisonHouseholds),
-      municipality.id === ALL_MUNICIPALITIES_ID ? undefined : municipality,
+      municipality,
       useAggregateMetrics
     ),
     [comparisonHouseholds, municipality, useAggregateMetrics]
@@ -150,15 +131,14 @@ export default function Dashboard() {
 
   const summary = useMemo(() => {
     const rawSummary = summarizeHouseholds(filteredHouseholds);
-    const aggregate = ward ?? (municipality.id === ALL_MUNICIPALITIES_ID ? undefined : municipality);
-    return applyAggregateMetrics(rawSummary, aggregate, useAggregateMetrics);
+    return applyAggregateMetrics(rawSummary, ward ?? municipality, useAggregateMetrics);
   }, [filteredHouseholds, municipality, useAggregateMetrics, ward]);
   const showPoverty = Boolean(summary && summary.povertyComponents.headcountRatio > 0);
 
   return (
     <main className="min-h-screen bg-[#f7f7f5] px-3 py-4 text-slate-900 sm:px-4 sm:py-5 md:px-8 md:py-7">
       <div className="mx-auto w-full max-w-[1600px]">
-        <header className="mb-4 flex items-start justify-between gap-3 sm:mb-6 sm:gap-4">
+        <header className="flex items-start justify-between gap-3 sm:gap-4">
           <div className="min-w-0">
             <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl md:text-4xl">
               {t(municipality.name)}
@@ -179,7 +159,8 @@ export default function Dashboard() {
           </div> */}
         </header>
 
-        <AboutSection pillar={selectedPillar} municipalityId={municipality.id} />
+        <AboutText className="mt-2 mb-4 text-sm leading-relaxed text-slate-700" />
+        <AboutSection pillar={selectedPillar} place={municipality} filtered={Boolean(ward) || !useAggregateMetrics} />
 
         <div className="grid gap-4 sm:gap-6 xl:grid-cols-12">
           <section id="ward-map" className="min-w-0 space-y-4 sm:space-y-6 xl:col-span-7">
@@ -209,6 +190,7 @@ export default function Dashboard() {
               municipalityHouseholds={municipalityHouseholds}
               wardSummaries={wardSummaries}
             />
+            {summary ? <HazardProfileChart data={summary.hazards} /> : null}
             <WardAverageChart
               municipality={municipality}
               municipalities={municipalities}
@@ -220,7 +202,7 @@ export default function Dashboard() {
             />
           </section>
 
-          <aside className="min-w-0 space-y-4 sm:space-y-5 xl:col-span-5">
+          <aside className="flex min-w-0 flex-col gap-4 sm:gap-5 xl:col-span-5">
             {summary === null ? (
               <section className="flex h-56 flex-col items-center justify-center rounded-xl border border-slate-200 bg-white p-4 text-center shadow-sm sm:h-64 sm:p-5">
                 <p className="text-sm font-medium text-slate-600">{t('No households match the selected filters.')}</p>
@@ -247,7 +229,7 @@ export default function Dashboard() {
                   poverty={summary.povertyPercent}
                   vulnerability={summary.vulnerabilityPercent}
                 />
-                <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+                <section className="flex flex-1 flex-col rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
                   <div className="mb-4 flex flex-col gap-2 sm:mb-5 sm:flex-row sm:items-end sm:justify-between sm:gap-3">
                     <div className="min-w-0">
                       <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#87604d]">{t('Selected place')}</p>
@@ -261,10 +243,9 @@ export default function Dashboard() {
                     <SPIGaugeChart value={summary.spi} title={t('Shared Prosperity Index')} />
                     <HouseholdHeadPie femaleHeaded={summary.femaleHeaded} maleHeaded={summary.maleHeaded} />
                   </div>
-                  <div className="mt-3 grid gap-3 sm:gap-4">
+                  <div className="mt-3 grid flex-1 gap-3 sm:gap-4">
                     <GesiProfileChart data={summary.religion} metric="religion" compact />
                     <GesiProfileChart data={summary.householdType} metric="household" compact />
-                    <HazardProfileChart data={summary.hazards} />
                   </div>
                 </section>
               </>

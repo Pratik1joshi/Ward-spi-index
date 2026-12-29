@@ -1218,16 +1218,16 @@
    }
   ],
   "exclusion": {
-   "socioEconomic": 2.6563,
-   "institutional": 2.2379,
-   "political": 2.6808,
-   "cultural": 1.7355,
-   "spatial": 2.5728
+   "socioEconomic": 2.6982,
+   "institutional": 2.2126,
+   "political": 2.6322,
+   "cultural": 1.743,
+   "spatial": 2.6121
   },
   "vulnerability": {
-   "environmental": 2.5072,
-   "social": 2.8131,
-   "climate": 3.3729
+   "environmental": 2.5457,
+   "social": 2.8607,
+   "climate": 3.3756
   },
   "poverty": [
    {

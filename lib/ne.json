@@ -2,7 +2,6 @@
   "Shared Prosperity Mapping in six municipalities in Koshi River Basin, Nepal": "नेपालको कोशी नदी बेसिनका छ वटा पालिकामा साझा समृद्धि नक्साङ्कन",
   "Prepared by Innovative Engineering Services Pvt. Ltd.": "तयारकर्ता: इनोभेटिभ इन्जिनियरिङ सर्भिसेज प्रा. लि.",
   "Language": "भाषा",
-
   "All Municipalities": "सबै पालिका",
   "Kepilasgadhi Rural Municipality": "केपिलासगढी गाउँपालिका",
   "Halesi Tuwachung Municipality": "हलेसी तुवाचुङ नगरपालिका",
@@ -22,7 +21,6 @@
   "Sunsari": "सुनसरी",
   "Sindhuli": "सिन्धुली",
   "Ward {0}": "वडा नं. {0}",
-
   "Select Municipality": "पालिका छान्नुहोस्",
   "Pillar": "आयाम",
   "Select pillar": "आयाम छान्नुहोस्",
@@ -39,7 +37,6 @@
   "{0} categories": "{0} वर्ग",
   "Clear selection": "छनोट हटाउनुहोस्",
   "None (no colour)": "कुनै पनि होइन (रङबिना)",
-
   "SPI": "साझा समृद्धि सूचकाङ्क",
   "Overall SPI": "समग्र साझा समृद्धि सूचकाङ्क",
   "SPI Score": "साझा समृद्धि अङ्क",
@@ -50,7 +47,6 @@
   "Exclusion Index": "बहिष्करण सूचकाङ्क",
   "Poverty Index": "गरिबी सूचकाङ्क",
   "Vulnerability Index": "जोखिम सूचकाङ्क",
-
   "Loading map...": "नक्सा लोड हुँदैछ...",
   "Zoom in": "ठूलो पार्नुहोस्",
   "Zoom out": "सानो पार्नुहोस्",
@@ -64,7 +60,6 @@
   "female": "महिला",
   "male": "पुरुष",
   "Bubble size = matching households": "गोलाको आकार = मिल्ने घरपरिवार सङ्ख्या",
-
   "Selected place": "छानिएको स्थान",
   "{0} households": "{0} घरपरिवार",
   "No households match the selected filters.": "छानिएका फिल्टरसँग मिल्ने कुनै घरपरिवार भेटिएन।",
@@ -76,7 +71,6 @@
   "% of households": "घरपरिवारको %",
   "No data": "तथ्याङ्क छैन",
   "No data for the current filter combination.": "हालको फिल्टर अनुसार तथ्याङ्क छैन।",
-
   "Hindu": "हिन्दू",
   "Kirat": "किराँत",
   "Buddhist": "बौद्ध",
@@ -92,7 +86,6 @@
   "Single woman": "एकल महिला",
   "Remote/isolated": "दुर्गम/एकान्त",
   "Household with PWD": "अपाङ्गता भएका व्यक्ति रहेको घरपरिवार",
-
   "Average comparison": "औसतसँग तुलना",
   "{0} vs. overall municipality average": "{0}: समग्र पालिका औसतसँग तुलना",
   "{0} vs. municipality average": "{0}: पालिकाको औसतसँग तुलना",
@@ -100,14 +93,12 @@
   "Bars above the line beat the overall municipality average; below the line trail it.": "रेखामाथिका पट्टीहरू समग्र पालिका औसतभन्दा राम्रा छन्; रेखामुनिका औसतभन्दा पछाडि छन्।",
   "Bars above the line beat the municipality average; below the line trail it.": "रेखामाथिका पट्टीहरू पालिकाको औसतभन्दा राम्रा छन्; रेखामुनिका औसतभन्दा पछाडि छन्।",
   "For this index, bars below the line perform better than the average.": "यस सूचकाङ्कमा रेखामुनिका पट्टीहरूको अवस्था औसतभन्दा राम्रो हो।",
-
   "Top {0} Wards - {1}": "शीर्ष {0} वडा - {1}",
   "Rank": "क्रम",
   "Ward": "वडा",
   "Palika": "पालिका",
   "Action": "कार्य",
   "Details": "विवरण",
-
   "Exclusion Components": "बहिष्करणका घटक",
   "Dimensions driving exclusion": "बहिष्करण बढाउने आयामहरू",
   "Socio-Economic": "सामाजिक-आर्थिक",
@@ -138,7 +129,6 @@
   "Electricity": "बिजुली",
   "Housing": "आवास",
   "Assets": "सम्पत्ति",
-
   "Summary report": "सारांश प्रतिवेदन",
   "Print or save as PDF": "प्रिन्ट वा PDF सुरक्षित गर्नुहोस्",
   "Close": "बन्द गर्नुहोस्",
@@ -166,7 +156,7 @@
   "Scores by household group": "घरपरिवार समूह अनुसार अङ्क",
   "All surveyed households": "सर्वेक्षण गरिएका सबै घरपरिवार",
   "Lowest prosperity first. A household is counted in every group it belongs to. Groups with fewer than {0} households are not shown.": "सबैभन्दा कम समृद्धि पहिले। एउटा घरपरिवार आफू पर्ने हरेक समूहमा गनिएको छ। {0} भन्दा कम घरपरिवार भएका समूह देखाइएका छैनन्।",
-  "The average of all households can differ slightly from the municipality score, which is the average of its wards.": "सबै घरपरिवारको औसत पालिकाको अङ्कभन्दा अलि फरक हुन सक्छ, किनभने पालिकाको अङ्क वडाहरूको औसत हो।",
+  "The average of all households can differ slightly from the scores at the top, which are averages of the wards.": "सबै घरपरिवारको औसत माथिका अङ्कभन्दा अलि फरक हुन सक्छ, किनभने माथिका अङ्क वडाहरूको औसत हुन्।",
   "Ward 13 of Hanumannagar Kankalini has only 10 surveyed households. Check its results in the field before acting on them.": "हनुमाननगर कङ्कालिनीको वडा नं. १३ मा १० घरपरिवार मात्र सर्वेक्षण गरिएको छ। काम अघि बढाउनुअघि यसको नतिजा स्थलगत रूपमा जाँच्नुहोस्।",
   "Source: Final Report, Shared Prosperity Mapping, 2026. This summary covers all surveyed households and ignores the dashboard filters.": "स्रोत: साझा समृद्धि नक्साङ्कनको अन्तिम प्रतिवेदन, २०२६। यो सारांशमा सर्वेक्षण गरिएका सबै घरपरिवार समेटिएका छन् र ड्यासबोर्डका फिल्टर लागू हुँदैनन्।",
   "Hover or tap a bar to see what contributes to it.": "कुन कुराले योगदान गर्छ हेर्न स्तम्भमा माउस लैजानुहोस् वा थिच्नुहोस्।",
@@ -200,17 +190,16 @@
   "Forest fire": "वन डढेलो",
   "No climate hazard": "जलवायु प्रकोप नभोगेका",
   "Hazard profile": "प्रकोप विवरण",
-  "Very low": "अति न्यून",
+  "Very low": "धेरै न्यून",
   "Low": "न्यून",
   "Moderate": "मध्यम",
   "High": "उच्च",
-  "Very high": "अति उच्च",
-  "Low or minimal": "न्यून वा नगण्य",
+  "Very high": "धेरै उच्च",
+  "Low / minimal": "न्यून / अत्यल्प",
   "Severe": "गम्भीर",
   "Very severe": "अति गम्भीर",
   "About Shared Prosperity Mapping": "साझा समृद्धि नक्साङ्कनको परिचय",
   "Methodology": "अध्ययन विधि",
-  "Methodology: {0}": "अध्ययन विधि: {0}",
   "Compares wards on this map: green is best here, red is worst.": "यस नक्साका वडाहरूको तुलना: हरियो सबैभन्दा राम्रो, रातो सबैभन्दा कमजोर।",
   "Each household is counted here under one type only. The summary report counts it in every group it belongs to, so its numbers can differ.": "यहाँ प्रत्येक घरपरिवारलाई एउटै प्रकारमा मात्र गनिएको छ। सारांश प्रतिवेदनमा भने आफू पर्ने हरेक समूहमा गनिएको छ, त्यसैले सङ्ख्या फरक हुन सक्छ।",
   "Access to agricultural inputs": "कृषि सामग्रीमा पहुँच",
@@ -232,5 +221,16 @@
   "Participation in user groups": "उपभोक्ता समूहमा सहभागिता",
   "Poor roads": "खराब सडक",
   "Reach of development programs": "विकास कार्यक्रमको पहुँच",
-  "Seasonal road blockage": "मौसमी सडक अवरोध"
+  "Seasonal road blockage": "मौसमी सडक अवरोध",
+  "Municipality summary": "पालिकाको सारांश",
+  "Overall summary": "समग्र सारांश",
+  "Principal constraint": "मुख्य अवरोध",
+  "Most affected households": "सबैभन्दा प्रभावित घरधुरी",
+  "Priority wards": "प्राथमिकताका वडा",
+  "Recommended focus": "सिफारिस गरिएको प्राथमिकता",
+  "Classification": "वर्गीकरण",
+  "The summary describes the whole municipality and does not change with the ward or household filters.": "सारांशले सिंगो पालिकालाई जनाउँछ; वडा वा घरधुरी फिल्टर बदले पनि यो परिवर्तन हुँदैन।",
+  "Composite SPI": "समग्र SPI",
+  "Show less": "कम देखाउनुहोस्",
+  "Show more": "थप देखाउनुहोस्"
 }

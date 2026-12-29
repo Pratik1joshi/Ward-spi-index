@@ -98,6 +98,7 @@ EXPECTED = {
         14: (30.4, 32.8, 59.4, 59.1),
     },
 }
+EXPECTED_ALL = {"exclusion": 34.5, "poverty": 15.6, "vulnerability": 48.2, "spi": 67.2}  # averages of the 54 wards
 EXPECTED_HOUSEHOLDS = 3151
 EXPECTED_ATTENDANCE_CORRECTIONS = 119  # Final Report, Table 18.3
 
@@ -372,12 +373,13 @@ def main(path):
     assert len(households) == EXPECTED_HOUSEHOLDS, f"{len(households)} households"
     assert corrections == EXPECTED_ATTENDANCE_CORRECTIONS, f"{corrections} attendance corrections"
 
-    municipalities, report, items = [], {}, {}
+    municipalities, report, items, all_wards = [], {}, {}, []
     for place, name, palika, district, area, population in PLACES.values():
         own = [h for h in households if h["place"] == place]
         numbers = sorted({h["ward"] for h in own})
         assert set(numbers) == set(EXPECTED[place]), f"{place}: wards {numbers}"
         values = {n: ward_values([h for h in own if h["ward"] == n]) for n in numbers}
+        all_wards += values.values()
         for n, value in values.items():
             for pillar, expected in zip(("exclusion", "poverty", "vulnerability", "spi"), EXPECTED[place][n]):
                 got = value["scores"][pillar]
@@ -396,11 +398,15 @@ def main(path):
             ],
         })
         report[place] = report_record(own, list(values.values()), {"areaKm2": area, "population": population})
-    report["all"] = report_record(households, households, {
+    overall = municipality_values(all_wards, households)
+    for pillar, expected in EXPECTED_ALL.items():
+        assert round(overall["scores"][pillar], 1) == expected, f"all {pillar}: {overall['scores'][pillar]:.3f}"
+    report["all"] = report_record(households, all_wards, {
         "areaKm2": round(sum(p[4] for p in PLACES.values()), 2), "population": sum(p[5] for p in PLACES.values()),
     })
 
-    items["all"] = average_items(households)
+    items["all"] = average_items([{"vi_items": v} for area, v in items.items() if "-ward-" in area])
+    assert all(abs(mean(items["all"][k]) - overall["vi"][k]) < 1e-9 for k in VULNERABILITY), "all: items do not average to component"
 
     records = [{
         "municipalityId": h["place"], "wardId": f"{h['place']}-ward-{h['ward']}",
@@ -417,7 +423,7 @@ def main(path):
     def write(name, data, **options):
         (LIB / name).write_text(json.dumps(data, ensure_ascii=False, **options) + "\n", encoding="utf-8", newline="\n")
 
-    write("dashboard-data.json", {"municipalities": municipalities, "households": records}, separators=(",", ":"))
+    write("dashboard-data.json", {"all": area_record(**overall, spi_key="overallSpi"), "municipalities": municipalities, "households": records}, separators=(",", ":"))
     write("report-data.json", report, indent=1)
     # Area averages only: single households' answers on health and money must not reach the public site.
     write("vulnerability-indicators.json", {

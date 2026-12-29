@@ -15,7 +15,7 @@ import { componentScore } from '@/lib/data';
 import { useT } from '@/lib/i18n';
 import vulnerabilityIndicators from '@/lib/vulnerability-indicators.json';
 
-const cardClass = 'rounded-lg border border-slate-200 bg-white p-3 shadow-sm sm:p-4';
+const cardClass = 'h-full rounded-lg border border-slate-200 bg-white p-3 shadow-sm sm:p-4';
 const headerClass = 'mb-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500 sm:text-xs';
 const titleClass = 'text-sm font-semibold text-slate-900';
 
@@ -38,7 +38,7 @@ export function ExclusionRadarChart({ components }: { components: ExclusionCompo
       <p className={headerClass}>{t('Exclusion Components')}</p>
       <h3 className={titleClass}>{t('Dimensions driving exclusion')}</h3>
       <ResponsiveContainer width="100%" height={300}>
-        <BarChart data={data} margin={{ top: 20, right: 8, left: 0, bottom: 8 }} barSize={36}>
+        <BarChart data={data} margin={{ top: 20, right: 8, left: 28, bottom: 8 }} barSize={36}>
           <XAxis
             dataKey="dimension"
             axisLine={false}
@@ -149,7 +149,7 @@ export function PovertyContributionChart({ components }: { components: PovertyCo
   const hasSignal = data.some((item) => item.value > 0);
 
   return (
-    <section className={`${cardClass} flex h-full min-h-[360px] flex-col sm:min-h-[400px]`}>
+    <section className={`${cardClass} flex min-h-[360px] flex-col sm:min-h-[400px]`}>
       <p className={headerClass}>{t('Poverty Index Components')}</p>
       <div className="mb-2 flex flex-col gap-2 sm:mb-3 sm:flex-row sm:items-end sm:justify-between sm:gap-3">
         <h3 className={titleClass}>{t('What drives poverty here')}</h3>

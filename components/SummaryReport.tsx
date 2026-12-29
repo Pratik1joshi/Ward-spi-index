@@ -6,10 +6,11 @@ import { AboutText, MethodologyText } from '@/components/AboutSection';
 import { LanguageToggle } from '@/components/LanguageToggle';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import { componentScore, municipalities } from '@/lib/data';
+import { allMunicipalities, componentScore, municipalities } from '@/lib/data';
 import { useLang, useT } from '@/lib/i18n';
 import reportData from '@/lib/report-data.json';
 import reportText from '@/lib/report-text.json';
+import { Municipality } from '@/lib/types';
 
 type Scores = { exclusion: number; poverty: number; vulnerability: number; spi: number };
 type ScoreRow = Scores & { id: string; name: string; households?: number; emphasis?: boolean };
@@ -26,16 +27,15 @@ const vulnerabilityLabels = { environmental: 'Exposure', social: 'Sensitivity', 
 
 const byProsperity = (a: Scores, b: Scores) => b.spi - a.spi;
 
-const municipalityRows: ScoreRow[] = municipalities
-  .map((m) => ({
-    id: m.id,
-    name: m.name,
-    exclusion: m.exclusionPercent ?? 0,
-    poverty: m.povertyPercent ?? 0,
-    vulnerability: m.vulnerabilityPercent ?? 0,
-    spi: m.overallSpi,
-  }))
-  .sort(byProsperity);
+const municipalityRow = (m: Municipality): ScoreRow => ({
+  id: m.id,
+  name: m.name,
+  exclusion: m.exclusionPercent ?? 0,
+  poverty: m.povertyPercent ?? 0,
+  vulnerability: m.vulnerabilityPercent ?? 0,
+  spi: m.overallSpi,
+});
+const municipalityRows = municipalities.map(municipalityRow).sort(byProsperity);
 
 function wardRows(id: string): ScoreRow[] {
   return municipalities
@@ -95,19 +95,21 @@ function ScoreTable({ heading, rows, ranked }: { heading: string; rows: ScoreRow
   );
 }
 
-export function Bars({ title, note, items, max, color }: {
+export function Bars({ title, note, items, max, color, wide }: {
   title: string;
   note: string;
   items: { name: string; value: number }[];
   max: number;
   color: string;
+  /** Two columns of bars where there is room. */
+  wide?: boolean;
 }) {
   const t = useT();
   return (
     <div className="break-inside-avoid">
       <h4 className="text-sm font-semibold">{t(title)}</h4>
       <p className="mb-2 text-xs text-slate-600">{t(note)}</p>
-      <ul className="space-y-2">
+      <ul className={wide ? 'grid gap-x-8 gap-y-2 sm:grid-cols-2' : 'space-y-2'}>
         {items.map((item) => (
           <li key={item.name} className="text-sm">
             <div className="flex justify-between gap-3">
@@ -132,7 +134,7 @@ function ReportBody({ id }: { id: ReportId }) {
   const municipality = municipalities.find((m) => m.id === id);
   const wards = wardRows(id);
   const rank = municipalityRows.findIndex((row) => row.id === id) + 1;
-  const scores: Scores = municipalityRows.find((row) => row.id === id) ?? data.average;
+  const scores: Scores = municipalityRow(municipality ?? allMunicipalities);
   const share = (items: { name: string; households: number }[]) =>
     items.map((item) => ({ name: item.name, value: (100 * item.households) / data.average.households }));
   const components = (values: Record<string, number>, labels: Record<string, string>) =>
@@ -179,7 +181,7 @@ function ReportBody({ id }: { id: ReportId }) {
         {t('Scores run from 0 to 100. For prosperity, higher is better. For exclusion, poverty and vulnerability, higher is worse.')}
       </p>
 
-      <Section title="About Shared Prosperity Mapping"><AboutText /></Section>
+      <Section title="About Shared Prosperity Mapping"><AboutText className="text-base leading-relaxed" /></Section>
 
       <Section title="Summary">
         <p className="text-base leading-relaxed">{text.summary[lang]}</p>
@@ -221,13 +223,13 @@ function ReportBody({ id }: { id: ReportId }) {
         <ScoreTable heading="Household group" rows={groups} />
         <p className="mt-2 text-xs leading-relaxed text-slate-600">
           {t('Lowest prosperity first. A household is counted in every group it belongs to. Groups with fewer than {0} households are not shown.', MIN_GROUP)}{' '}
-          {municipality ? t('The average of all households can differ slightly from the municipality score, which is the average of its wards.') : null}
+          {t('The average of all households can differ slightly from the scores at the top, which are averages of the wards.')}
         </p>
       </Section>
 
-      <Section title="Methodology"><MethodologyText /></Section>
+      <Section title="Methodology"><MethodologyText municipalityId={id} /></Section>
 
-      <footer className="mt-10 print:mt-4 border-t border-slate-300 pt-3 text-xs leading-relaxed text-slate-600">
+      <footer className="mt-10 print:mt-3 border-t border-slate-300 pt-3 print:pt-2 text-xs leading-relaxed text-slate-600">
         <p>{t('Source: Final Report, Shared Prosperity Mapping, 2026. This summary covers all surveyed households and ignores the dashboard filters.')}</p>
         <p>{t('Prepared by Innovative Engineering Services Pvt. Ltd.')}</p>
       </footer>

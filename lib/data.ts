@@ -3,9 +3,20 @@ import { Household, Municipality, Pillar, Ward } from './types';
 
 // Generated from the raw survey workbook with `scripts/build-dashboard-data.py`.
 // That workbook holds personal data: keep it out of this repository.
-const data = sourceData as { municipalities: Municipality[]; households: Household[] };
+const data = sourceData as { all: Omit<Municipality, 'id' | 'name' | 'district' | 'wards'>; municipalities: Municipality[]; households: Household[] };
 export const municipalities = data.municipalities;
 export const households = data.households;
+
+/** The six municipalities as one place. Its scores are averages of the 54 wards, like each municipality's. */
+export const allMunicipalities: Municipality = {
+  ...data.all,
+  id: 'all',
+  name: 'All Municipalities',
+  district: 'Koshi River Basin',
+  wards: municipalities.flatMap((municipality) =>
+    municipality.wards.map((ward) => ({ ...ward, name: `${municipality.name} · ${ward.name}` }))
+  ),
+};
 
 export function getMunicipalityById(id: string): Municipality | undefined {
   return municipalities.find((municipality) => municipality.id === id);
@@ -55,7 +66,7 @@ export function componentScore(rating: number): number {
 }
 
 const categories = ['Very low', 'Low', 'Moderate', 'High', 'Very high'];
-const povertyCategories = ['Low or minimal', 'Moderate', 'High', 'Severe', 'Very severe'];
+const povertyCategories = ['Low / minimal', 'Moderate', 'High', 'Severe', 'Very severe'];
 
 /** Category of a 0-100 score, in steps of 20 (see Methodology). Uses the score as displayed, so 59.96 shown as 60.0 is High. */
 export function getCategory(score: number, pillar: Pillar): string {

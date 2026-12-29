@@ -28,7 +28,7 @@ export function GesiProfileChart({
   const activeItem = activeIndex === null ? segments[0] : segments[activeIndex] ?? segments[0];
 
   return (
-    <section className={`rounded-lg border border-slate-200 bg-white ${compact ? 'p-3 sm:p-4' : 'p-4 sm:p-5'} shadow-sm`}>
+    <section className={`flex flex-col rounded-lg border border-slate-200 bg-white ${compact ? 'p-3 sm:p-4' : 'p-4 sm:p-5'} shadow-sm`}>
       <div className="mb-3 flex items-start justify-between gap-2 sm:gap-3">
         <div className="min-w-0">
           <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500 sm:text-xs">{t('GESI profile')}</p>
@@ -42,7 +42,7 @@ export function GesiProfileChart({
           {t('No data for the current filter combination.')}
         </div>
       ) : (
-        <div className="grid items-center gap-3 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-4">
+        <div className="my-auto grid items-center gap-3 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-4">
           <div className="mx-auto sm:mx-0">
             <DonutChart
               segments={segments}

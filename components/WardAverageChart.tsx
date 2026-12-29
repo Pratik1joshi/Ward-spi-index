@@ -87,8 +87,7 @@ export function WardAverageChart({
         const wardSummary = wardSummaries.get(ward.id);
         return wardSummary ? [{ id: ward.id, name: t('Ward {0}', ward.wardNumber), value: getSummaryValue(wardSummary, activePillar) }] : [];
       });
-  // This is the household-weighted result for the current municipality/filter context,
-  // not an unweighted mean of ward means.
+  // The score shown for the current place: its ward average, or the household average when a household filter is on.
   const average = comparisonSummary ? getSummaryValue(comparisonSummary, activePillar) : 0;
   const higherIsBetter = isHigherBetter(activePillar);
 

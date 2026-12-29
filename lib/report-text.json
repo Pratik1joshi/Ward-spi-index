@@ -1,8 +1,30 @@
 {
   "all": {
-    "short": {
-      "en": "Halesi Tuwachung and Sunkoshi score highest. Gadhi, Hanumannagar Kankalini and Kepilasgadhi score lowest. Weak ability to cope with climate and disaster risks is a problem in all six.",
-      "ne": "हलेसी तुवाचुङ र सुनकोशीको अङ्क सबैभन्दा उच्च छ। गढी, हनुमाननगर कङ्कालिनी र केपिलासगढीको अङ्क सबैभन्दा कम छ। जलवायु तथा विपद् जोखिम सामना गर्ने कमजोर क्षमता छ वटै पालिकाको समस्या हो।"
+    "panel": {
+      "title": {
+        "en": "Six municipalities, distinct challenges",
+        "ne": "छ पालिका, फरक-फरक चुनौती"
+      },
+      "text": {
+        "en": "The SPI averages 67.2 across 54 wards. Vulnerability is the most uniformly high pillar, while exclusion varies most between wards. The municipalities with the lowest scores differ in what drives them: exclusion in Gadhi and Kepilasgadhi, and poverty with vulnerability in Hanumannagar Kankalini.",
+        "ne": "५४ वडाको औसत SPI ६७.२ छ। जोखिम सबैतिर समान रूपमा उच्च रहेको आयाम हो भने बहिष्करण वडाअनुसार सबैभन्दा धेरै फरक छ। कम अङ्क पाउने पालिकाका कारण फरक छन्: गढी र केपिलासगढीमा बहिष्करण, हनुमाननगर कङ्कालिनीमा गरिबी र जोखिम।"
+      },
+      "constraint": {
+        "en": "Weak adaptive capacity in all six municipalities",
+        "ne": "छ वटै पालिकामा कमजोर अनुकूलन क्षमता"
+      },
+      "affected": {
+        "en": "Bottom 40 percent households, worse off on all three pillars",
+        "ne": "तल्लो ४० प्रतिशत घरधुरी, तीनै आयाममा पछाडि"
+      },
+      "wards": {
+        "en": "Six of the ten lowest wards are in Hanumannagar Kankalini and three in Gadhi",
+        "ne": "सबैभन्दा कम अङ्कका दस वडामध्ये छ हनुमाननगर कङ्कालिनी र तीन गढीमा"
+      },
+      "focus": {
+        "en": "Responses differentiated by municipality",
+        "ne": "पालिकाअनुसार फरक-फरक कार्यक्रम"
+      }
     },
     "summary": {
       "en": "Halesi Tuwachung and Sunkoshi have the highest prosperity scores. Kepilasgadhi, Hanumannagar Kankalini and Gadhi have the lowest and sit close together, but for different reasons. Gadhi and Kepilasgadhi score low mainly because of exclusion. Hanumannagar Kankalini scores low because high poverty and high vulnerability come together. Vulnerability is high in every municipality, and weak ability to cope matters more than exposure to hazards. Poverty here is mostly about how many households are poor, not how deeply poor they are.",
@@ -24,9 +46,31 @@
     }
   },
   "kepilasagadhi": {
-    "short": {
-      "en": "The second most excluded municipality, mainly because of poor transport and long distances to services. Ward 7 has the lowest score.",
-      "ne": "दोस्रो सबैभन्दा बढी बहिष्करण भएको पालिका, जसको मुख्य कारण कमजोर यातायात र सेवासम्मको लामो दूरी हो। वडा नं. ७ को अङ्क सबैभन्दा कम छ।"
+    "panel": {
+      "title": {
+        "en": "An access-constrained hill municipality",
+        "ne": "पहुँचको समस्या भएको पहाडी पालिका"
+      },
+      "text": {
+        "en": "Kepilasgadhi records the second-highest exclusion, driven mainly by transport, travel cost and physical access barriers. Multidimensional poverty is dominated by years of schooling, and weak adaptive capacity outweighs hazard exposure in shaping vulnerability.",
+        "ne": "केपिलासगढीमा बहिष्करण दोस्रो उच्च छ, जसका मुख्य कारण यातायात, यात्रा खर्च र भौतिक पहुँचका अवरोध हुन्। बहुआयामिक गरिबीमा विद्यालय शिक्षाको अवधि प्रमुख छ, र जोखिममा प्रकोप सम्मुखताभन्दा कमजोर अनुकूलन क्षमताको भूमिका बढी छ।"
+      },
+      "constraint": {
+        "en": "Physical access to health facilities, markets, banks and government offices",
+        "ne": "स्वास्थ्य संस्था, बजार, बैंक र सरकारी कार्यालयसम्मको भौतिक पहुँच"
+      },
+      "affected": {
+        "en": "Dalit, female-headed, and households with a person with disability",
+        "ne": "दलित, महिला घरमूली र अपाङ्गता भएका व्यक्ति रहेका घरधुरी"
+      },
+      "wards": {
+        "en": "Ward 7 (lowest SPI) and Ward 1 (highest exclusion)",
+        "ne": "वडा नं. ७ (सबैभन्दा कम SPI) र वडा नं. १ (सबैभन्दा बढी बहिष्करण)"
+      },
+      "focus": {
+        "en": "Road and transport investment, paired with targeted outreach",
+        "ne": "सडक तथा यातायातमा लगानी र लक्षित पहुँच कार्यक्रम"
+      }
     },
     "summary": {
       "en": "Kepilasgadhi is the second most excluded municipality after Gadhi. The main cause is physical access: lack of transport, travel cost, seasonal road blockage, and distance to health posts, markets and banks. Years of schooling is the largest driver of poverty, which points to a gap from earlier generations more than to today's schools. Dalit households, female-headed households and households with a person with disability are worse off on exclusion, poverty and vulnerability. Ward 7 has the lowest score and the highest poverty. Ward 1 has the highest exclusion and the most Dalit households.",
@@ -46,9 +90,31 @@
     }
   },
   "halesituwachung": {
-    "short": {
-      "en": "The best-performing municipality, with the lowest exclusion and vulnerability. Ward 3 falls behind because its poverty is higher.",
-      "ne": "सबैभन्दा राम्रो अवस्थाको पालिका, जहाँ बहिष्करण र जोखिम सबैभन्दा कम छ। गरिबी बढी भएकाले वडा नं. ३ पछाडि छ।"
+    "panel": {
+      "title": {
+        "en": "The strongest performer of the six",
+        "ne": "छ पालिकामध्ये सबैभन्दा राम्रो अवस्था"
+      },
+      "text": {
+        "en": "Halesi Tuwachung has the highest SPI and the lowest exclusion and vulnerability. The main exception to its broad-based performance is poverty, where Dalit households show a persistent gap and Ward 3 carries a markedly higher burden.",
+        "ne": "हलेसी तुवाचुङको SPI सबैभन्दा उच्च तथा बहिष्करण र जोखिम सबैभन्दा न्यून छ। मुख्य अपवाद गरिबी हो, जहाँ दलित घरधुरी अझै पछाडि छन् र वडा नं. ३ मा गरिबीको भार उल्लेख्य रूपमा बढी छ।"
+      },
+      "constraint": {
+        "en": "Water scarcity, the main driver of vulnerability",
+        "ne": "जोखिमको मुख्य कारण पानीको अभाव"
+      },
+      "affected": {
+        "en": "Dalit households, on poverty",
+        "ne": "दलित घरधुरी (गरिबीमा)"
+      },
+      "wards": {
+        "en": "Ward 3 (highest poverty)",
+        "ne": "वडा नं. ३ (सबैभन्दा बढी गरिबी)"
+      },
+      "focus": {
+        "en": "Follow-up in Ward 3 and action on water scarcity",
+        "ne": "वडा नं. ३ मा थप पहल र पानी अभावको सम्बोधन"
+      }
     },
     "summary": {
       "en": "Halesi Tuwachung is the best-performing municipality of the six. It has the lowest exclusion, the lowest vulnerability and the second-lowest poverty. Social groups score close to each other on exclusion and vulnerability. Poverty is the exception: Dalit households are clearly poorer, mostly because of a schooling gap in earlier generations. Ward 3 is the one ward that falls behind, because its poverty is well above the rest of the municipality.",
@@ -68,9 +134,31 @@
     }
   },
   "sunkoshi": {
-    "short": {
-      "en": "The second-best municipality, with the lowest poverty. Dalit households are the most disadvantaged group, and Ward 4 is the most vulnerable.",
-      "ne": "दोस्रो राम्रो अवस्थाको पालिका, जहाँ गरिबी सबैभन्दा कम छ। दलित घरपरिवार सबैभन्दा पछाडि छन्, र वडा नं. ४ मा जोखिम सबैभन्दा बढी छ।"
+    "panel": {
+      "title": {
+        "en": "Low poverty, with participation gaps",
+        "ne": "न्यून गरिबी, तर सहभागितामा कमी"
+      },
+      "text": {
+        "en": "Sunkoshi has the lowest Poverty Index and the narrowest variation between wards. Exclusion stems mainly from weak participation in user groups and development programmes. Dalit households are disadvantaged on all three pillars.",
+        "ne": "सुनकोशीको गरिबी सूचकाङ्क सबैभन्दा न्यून र वडाबीचको अन्तर सबैभन्दा कम छ। बहिष्करणको मुख्य कारण उपभोक्ता समूह र विकास कार्यक्रममा कमजोर सहभागिता हो। दलित घरधुरी तीनै आयाममा पछाडि छन्।"
+      },
+      "constraint": {
+        "en": "Weak participation in user groups and development programmes",
+        "ne": "उपभोक्ता समूह र विकास कार्यक्रममा कमजोर सहभागिता"
+      },
+      "affected": {
+        "en": "Dalit households",
+        "ne": "दलित घरधुरी"
+      },
+      "wards": {
+        "en": "Ward 4 (highest vulnerability)",
+        "ne": "वडा नं. ४ (सबैभन्दा बढी जोखिम)"
+      },
+      "focus": {
+        "en": "Continued monitoring, with targeted attention to Dalit households",
+        "ne": "निरन्तर अनुगमन र दलित घरधुरीमा लक्षित ध्यान"
+      }
     },
     "summary": {
       "en": "Sunkoshi is the second-best municipality of the six. It has the lowest poverty, and its wards score close to each other. Exclusion comes more from low participation in user groups and development programmes than from roads and transport. Dalit households are the most disadvantaged group on exclusion, poverty and vulnerability, and poverty is sharpest where a Dalit household is also headed by a woman. Ward 4 has the highest vulnerability.",
@@ -90,9 +178,31 @@
     }
   },
   "belaka": {
-    "short": {
-      "en": "In the middle of the ranking. Ward 7 is far behind the other wards on exclusion, poverty and vulnerability.",
-      "ne": "क्रमसूचीको बीचमा रहेको पालिका। बहिष्करण, गरिबी र जोखिम तीनै पक्षमा वडा नं. ७ अरू वडाभन्दा धेरै पछाडि छ।"
+    "panel": {
+      "title": {
+        "en": "Disadvantage is sharpest in Ward 7",
+        "ne": "वडा नं. ७ सबैभन्दा पछाडि"
+      },
+      "text": {
+        "en": "In Belaka, Ward 7 is the most consistently disadvantaged, trailing on all three pillars. No single social group leads disadvantage across every pillar, and current school non-attendance contributes notably to poverty.",
+        "ne": "बेलकामा वडा नं. ७ तीनै आयाममा पछाडि छ। कुनै एक सामाजिक समूह सबै आयाममा सबैभन्दा प्रभावित छैन, र हाल विद्यालय नजानुले गरिबीमा उल्लेख्य योगदान गरेको छ।"
+      },
+      "constraint": {
+        "en": "Access to agricultural inputs, the most cited barrier",
+        "ne": "कृषि सामग्रीमा पहुँच (सबैभन्दा धेरै उल्लेख गरिएको अवरोध)"
+      },
+      "affected": {
+        "en": "Varies by pillar; female-headed households are more excluded",
+        "ne": "आयामअनुसार फरक; महिला घरमूली भएका घरधुरी बढी बहिष्कृत"
+      },
+      "wards": {
+        "en": "Ward 7 (lowest SPI)",
+        "ne": "वडा नं. ७ (सबैभन्दा कम SPI)"
+      },
+      "focus": {
+        "en": "Ward-targeted programmes, including school retention",
+        "ne": "विद्यालयमा विद्यार्थी टिकाउ सहित वडा-लक्षित कार्यक्रम"
+      }
     },
     "summary": {
       "en": "Belaka is in the middle of the ranking, and no single type of exclusion stands out. Ward 7 is the clear exception. It is the worst ward on exclusion, poverty and vulnerability, by a wide margin. No single social group is worst off on everything. Children missing school today add to poverty here, not only the schooling gap of earlier generations. Access to agricultural inputs is the barrier households mention most.",
@@ -110,9 +220,31 @@
     }
   },
   "gadhi": {
-    "short": {
-      "en": "The lowest score and the highest exclusion of the six, mainly because institutions and information do not reach households well. Wards 4, 5 and 6 score lowest.",
-      "ne": "छ वटा पालिकामध्ये सबैभन्दा कम अङ्क र सबैभन्दा बढी बहिष्करण, जसको मुख्य कारण संस्था र जानकारीको कमजोर पहुँच हो। वडा नं. ४, ५ र ६ को अङ्क सबैभन्दा कम छ।"
+    "panel": {
+      "title": {
+        "en": "Exclusion driven by institutional barriers",
+        "ne": "संस्थागत अवरोधका कारण बहिष्करण"
+      },
+      "text": {
+        "en": "Gadhi records the highest exclusion, driven mainly by institutional and information barriers. Landless and Dalit households face pronounced disadvantage, and Wards 4, 5 and 6 are among the ten lowest-ranked.",
+        "ne": "गढीमा बहिष्करण सबैभन्दा उच्च छ, जसका मुख्य कारण संस्थागत र सूचनासम्बन्धी अवरोध हुन्। भूमिहीन तथा दलित घरधुरी निकै पछाडि छन्, र वडा नं. ४, ५ र ६ सबैभन्दा कम अङ्कका दस वडामा पर्छन्।"
+      },
+      "constraint": {
+        "en": "Limited reach of development programmes and information",
+        "ne": "विकास कार्यक्रम र सूचनाको सीमित पहुँच"
+      },
+      "affected": {
+        "en": "Landless and Dalit households",
+        "ne": "भूमिहीन तथा दलित घरधुरी"
+      },
+      "wards": {
+        "en": "Wards 4, 5 and 6",
+        "ne": "वडा नं. ४, ५ र ६"
+      },
+      "focus": {
+        "en": "Programme reach, information and committee participation",
+        "ne": "कार्यक्रमको पहुँच, सूचना र समितिमा सहभागिता"
+      }
     },
     "summary": {
       "en": "Gadhi has the lowest prosperity score of the six municipalities and the highest exclusion. It is a Terai economy that depends on wage labour, with the largest shares of Dalit and landless households. Exclusion is high in every ward. It comes more from weak institutional reach and lack of information than from distance. Being landless is at least as strong a driver of poverty and vulnerability as caste. Landless households are concentrated in Wards 4, 5 and 6, the three lowest-scoring wards.",
@@ -134,9 +266,31 @@
     }
   },
   "hanumannagarkankalani": {
-    "short": {
-      "en": "The highest poverty and vulnerability of the six, with heavy exposure to floods. Ward 13 scores lowest, but only 10 households were surveyed there.",
-      "ne": "छ वटा पालिकामध्ये सबैभन्दा बढी गरिबी र जोखिम, र बाढीको उच्च सम्मुखता भएको पालिका। वडा नं. १३ को अङ्क सबैभन्दा कम छ, तर त्यहाँ १० घरपरिवार मात्र सर्वेक्षण गरिएको हो।"
+    "panel": {
+      "title": {
+        "en": "Compounding poverty and vulnerability",
+        "ne": "गरिबी र जोखिमको दोहोरो मार"
+      },
+      "text": {
+        "en": "Hanumannagar Kankalini has the highest poverty and vulnerability. Nutrition and child and adult mortality contribute substantially to poverty, and landless and Dalit households are consistently disadvantaged. Six of the ten lowest-ranked wards are here.",
+        "ne": "हनुमाननगर कङ्कालिनीमा गरिबी र जोखिम सबैभन्दा उच्च छ। गरिबीमा पोषण तथा बाल र वयस्क मृत्युको योगदान उल्लेख्य छ, र भूमिहीन तथा दलित घरधुरी निरन्तर पछाडि छन्। सबैभन्दा कम अङ्कका दस वडामध्ये छ यहीँ पर्छन्।"
+      },
+      "constraint": {
+        "en": "High flood exposure and multidimensional poverty",
+        "ne": "बाढीको उच्च सम्मुखता र बहुआयामिक गरिबी"
+      },
+      "affected": {
+        "en": "Landless and Dalit households",
+        "ne": "भूमिहीन तथा दलित घरधुरी"
+      },
+      "wards": {
+        "en": "Ward 13 (10 households; verify in the field) and Ward 11",
+        "ne": "वडा नं. १३ (१० घरधुरी; स्थलगत प्रमाणीकरण आवश्यक) र वडा नं. ११"
+      },
+      "focus": {
+        "en": "Poverty-focused services with flood protection and preparedness",
+        "ne": "गरिबी लक्षित सेवासँगै बाढी नियन्त्रण र पूर्वतयारी"
+      }
     },
     "summary": {
       "en": "Hanumannagar Kankalini has the highest poverty and the highest vulnerability of the six municipalities. Exposure to climate hazards, above all flooding, is far higher than elsewhere, yet weak ability to cope is still the largest part of its vulnerability. Nutrition and child mortality add much more to poverty here than in the other municipalities. Landless and Dalit households are the worst off. Six of its fourteen wards are among the ten lowest-scoring wards in the study, and Ward 13 has the lowest score of all.",
